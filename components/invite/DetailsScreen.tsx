@@ -114,7 +114,10 @@ export function DetailsScreen({
       <button
         type="submit"
         disabled={!isComplete || submitting}
-        className={cn(buttonVariants({ variant: "default", size: "lg" }), "font-display w-full")}
+        className={cn(
+          buttonVariants({ variant: "default", size: "lg" }),
+          "font-display w-full border-none bg-gradient-to-br from-[var(--pink)] to-[var(--pink-soft)] text-[var(--bg-deep)] shadow-[0_10px_30px_-8px_var(--pink)] hover:brightness-105 disabled:opacity-40 disabled:shadow-none"
+        )}
       >
         {submitting ? "Saving..." : "Confirm the date"}
       </button>

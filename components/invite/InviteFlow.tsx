@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
+import { Heart } from "lucide-react"
 
 import { AskScreen } from "@/components/invite/AskScreen"
 import { DetailsScreen } from "@/components/invite/DetailsScreen"
@@ -49,20 +50,28 @@ export function InviteFlow({ invite }: { invite: Invite }) {
   }
 
   return (
-    <div ref={screenRef}>
-      {screen === "ask" && (
-        <AskScreen
-          recipientName={invite.recipientName}
-          onYes={(count) => {
-            setDodgeCount(count)
-            setScreen("details")
-          }}
-        />
-      )}
-      {screen === "details" && (
-        <DetailsScreen onSubmit={handleSubmit} submitting={submitting} errorMessage={errorMessage} />
-      )}
-      {screen === "celebrate" && response && <CelebrateScreen response={response} />}
+    <div className="relative w-full max-w-md">
+      <div className="absolute -top-6 left-1/2 z-10 flex size-12 -translate-x-1/2 items-center justify-center rounded-full bg-gradient-to-br from-[var(--pink)] to-[var(--pink-soft)] shadow-[0_8px_24px_-4px_var(--pink)]">
+        <Heart className="size-5 fill-[var(--cream)] text-[var(--cream)]" />
+      </div>
+      <div
+        ref={screenRef}
+        className="w-full rounded-[32px] border border-card-border bg-card/70 px-6 py-10 shadow-2xl shadow-black/40 backdrop-blur-sm sm:px-10"
+      >
+        {screen === "ask" && (
+          <AskScreen
+            recipientName={invite.recipientName}
+            onYes={(count) => {
+              setDodgeCount(count)
+              setScreen("details")
+            }}
+          />
+        )}
+        {screen === "details" && (
+          <DetailsScreen onSubmit={handleSubmit} submitting={submitting} errorMessage={errorMessage} />
+        )}
+        {screen === "celebrate" && response && <CelebrateScreen response={response} />}
+      </div>
     </div>
   )
 }

@@ -42,8 +42,10 @@ const STAGES = [
 ]
 
 const MAX_YES_SCALE = 1.5
-const MIN_NO_FONT_PX = 11
+const MIN_NO_FONT_PX = 12
 const NO_TOUCH_TARGET_PX = 44
+const YES_AVOID_MARGIN_PX = 20
+const MAX_DODGE_ATTEMPTS = 12
 
 export function AskScreen({
   onYes,
@@ -75,8 +77,24 @@ export function AskScreen({
     const maxLeft = Math.max(areaRect.right - btnRect.width, areaRect.left)
     const maxTop = Math.max(areaRect.bottom - btnRect.height, areaRect.top)
 
-    const targetLeft = areaRect.left + Math.random() * (maxLeft - areaRect.left)
-    const targetTop = areaRect.top + Math.random() * (maxTop - areaRect.top)
+    const yesRect = yesRef.current?.getBoundingClientRect()
+    function overlapsYes(left: number, top: number) {
+      if (!yesRect) return false
+      return !(
+        left + btnRect.width < yesRect.left - YES_AVOID_MARGIN_PX ||
+        left > yesRect.right + YES_AVOID_MARGIN_PX ||
+        top + btnRect.height < yesRect.top - YES_AVOID_MARGIN_PX ||
+        top > yesRect.bottom + YES_AVOID_MARGIN_PX
+      )
+    }
+
+    let targetLeft = areaRect.left
+    let targetTop = areaRect.top
+    for (let attempt = 0; attempt < MAX_DODGE_ATTEMPTS; attempt++) {
+      targetLeft = areaRect.left + Math.random() * (maxLeft - areaRect.left)
+      targetTop = areaRect.top + Math.random() * (maxTop - areaRect.top)
+      if (!overlapsYes(targetLeft, targetTop)) break
+    }
 
     gsap.to(btn, {
       x: targetLeft - naturalLeft,
@@ -101,8 +119,9 @@ export function AskScreen({
     [dodge]
   )
 
-  const noFontSize = Math.max(16 - dodgeCount * 0.7, MIN_NO_FONT_PX)
-  const noPadding = Math.max(16 - dodgeCount * 1.2, 4)
+  const noFontSize = Math.max(18 - dodgeCount * 0.8, MIN_NO_FONT_PX)
+  const noPaddingX = Math.max(26 - dodgeCount * 1.6, 8)
+  const noPaddingY = Math.max(16 - dodgeCount * 1, 4)
 
   return (
     <div className="flex flex-col items-center gap-10 text-center">
@@ -115,13 +134,16 @@ export function AskScreen({
 
       <div
         ref={areaRef}
-        className="relative flex min-h-56 w-full max-w-sm items-center justify-center gap-4 sm:min-h-64"
+        className="relative flex min-h-64 w-full max-w-sm items-center justify-center gap-5 sm:min-h-72"
       >
         <button
           ref={yesRef}
           type="button"
           onClick={() => onYes(dodgeCount)}
-          className={cn(buttonVariants({ variant: "default", size: "lg" }), "font-display px-6")}
+          className={cn(
+            buttonVariants({ variant: "default" }),
+            "font-display h-16 rounded-3xl border-none bg-gradient-to-br from-[var(--pink)] to-[var(--pink-soft)] px-9 text-lg text-[var(--bg-deep)] shadow-[0_10px_30px_-8px_var(--pink)] hover:brightness-105"
+          )}
           style={{ willChange: "transform" }}
         >
           Yes!
@@ -135,12 +157,14 @@ export function AskScreen({
           aria-label="No"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "min-h-[44px] min-w-[44px] touch-none"
+            "min-h-[44px] min-w-[44px] touch-none border-card-border bg-transparent text-muted-foreground"
           )}
           style={{
             fontSize: `${noFontSize}px`,
-            paddingLeft: `${noPadding}px`,
-            paddingRight: `${noPadding}px`,
+            paddingLeft: `${noPaddingX}px`,
+            paddingRight: `${noPaddingX}px`,
+            paddingTop: `${noPaddingY}px`,
+            paddingBottom: `${noPaddingY}px`,
             minHeight: `${NO_TOUCH_TARGET_PX}px`,
             minWidth: `${NO_TOUCH_TARGET_PX}px`,
             willChange: "transform",
