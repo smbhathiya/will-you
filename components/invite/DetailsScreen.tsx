@@ -6,16 +6,8 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { FOOD_OPTIONS } from "@/lib/food-options"
 import type { ResponseData } from "@/lib/types"
-
-const FOOD_OPTIONS = [
-  { value: "burger", label: "Burger", emoji: "🍔" },
-  { value: "pizza", label: "Pizza", emoji: "🍕" },
-  { value: "sushi", label: "Sushi", emoji: "🍣" },
-  { value: "pasta", label: "Pasta", emoji: "🍝" },
-  { value: "ice-cream", label: "Ice cream", emoji: "🍦" },
-  { value: "surprise", label: "Surprise me", emoji: "🎲" },
-]
 
 function todayString() {
   const now = new Date()
@@ -48,16 +40,18 @@ export function DetailsScreen({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex w-full max-w-sm flex-col items-center gap-8 text-center"
+      className="flex w-full max-w-sm flex-col items-center gap-6 text-center"
     >
-      <div className="space-y-2">
-        <h1 className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
+      <div className="space-y-1.5">
+        <h1 className="font-display text-xl font-semibold text-foreground sm:text-2xl">
           Perfect! Let&apos;s lock in the details.
         </h1>
-        <p className="text-muted-foreground">Pick a date, a time, and what we&apos;re eating.</p>
+        <p className="text-sm text-muted-foreground">
+          Pick a date, a time, and what we&apos;re eating.
+        </p>
       </div>
 
-      <div className="flex w-full flex-col gap-4">
+      <div className="flex w-full flex-col gap-3">
         <div className="flex flex-col gap-2 text-left">
           <Label htmlFor="invite-date">Date</Label>
           <input
@@ -67,7 +61,7 @@ export function DetailsScreen({
             min={todayString()}
             value={date}
             onChange={(event) => setDate(event.target.value)}
-            className="h-12 rounded-2xl border border-border bg-input/40 px-4 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+            className="h-14 rounded-2xl border border-border bg-input/40 px-4 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
           />
         </div>
 
@@ -79,7 +73,7 @@ export function DetailsScreen({
             required
             value={time}
             onChange={(event) => setTime(event.target.value)}
-            className="h-12 rounded-2xl border border-border bg-input/40 px-4 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+            className="h-14 rounded-2xl border border-border bg-input/40 px-4 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
           />
         </div>
 
@@ -91,16 +85,16 @@ export function DetailsScreen({
                 <label
                   key={option.value}
                   htmlFor={`food-${option.value}`}
-                  className="has-data-checked:border-primary has-data-checked:bg-primary/10 has-data-checked:ring-2 has-data-checked:ring-primary/40 relative flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-2xl border border-border bg-input/20 px-2 py-4 text-center transition-colors"
+                  className="has-data-checked:border-primary has-data-checked:bg-primary/10 has-data-checked:ring-2 has-data-checked:ring-primary/40 relative flex min-h-[68px] flex-col items-center justify-center gap-1 rounded-2xl border border-border bg-input/20 px-2 py-3.5 text-center transition-colors"
                 >
                   <RadioGroupItem
                     id={`food-${option.value}`}
                     value={option.value}
                     className="absolute inset-0 z-0 size-full rounded-2xl border-none bg-transparent after:inset-0 data-checked:bg-transparent"
                   />
-                  <span className="pointer-events-none relative z-10 flex flex-col items-center gap-1">
-                    <span className="text-2xl">{option.emoji}</span>
-                    <span className="text-xs font-medium text-foreground">{option.label}</span>
+                  <span className="pointer-events-none relative z-10 flex flex-col items-center gap-1.5">
+                    <span className="text-3xl">{option.emoji}</span>
+                    <span className="text-sm font-medium text-foreground">{option.label}</span>
                   </span>
                 </label>
               ))}
@@ -115,8 +109,8 @@ export function DetailsScreen({
         type="submit"
         disabled={!isComplete || submitting}
         className={cn(
-          buttonVariants({ variant: "default", size: "lg" }),
-          "font-display w-full border-none bg-gradient-to-br from-[var(--pink)] to-[var(--pink-soft)] text-[var(--bg-deep)] shadow-[0_10px_30px_-8px_var(--pink)] hover:brightness-105 disabled:opacity-40 disabled:shadow-none"
+          buttonVariants({ variant: "default" }),
+          "font-display h-16 w-full rounded-3xl border-none bg-gradient-to-br from-[var(--pink)] to-[var(--pink-soft)] text-lg text-[var(--bg-deep)] shadow-[0_10px_30px_-8px_var(--pink)] hover:brightness-105 disabled:opacity-40 disabled:shadow-none"
         )}
       >
         {submitting ? "Saving..." : "Confirm the date"}

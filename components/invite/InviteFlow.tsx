@@ -56,7 +56,7 @@ export function InviteFlow({ invite }: { invite: Invite }) {
       </div>
       <div
         ref={screenRef}
-        className="w-full rounded-[32px] border border-card-border bg-card/70 px-6 py-10 shadow-2xl shadow-black/40 backdrop-blur-sm sm:px-10"
+        className="w-full rounded-[32px] border border-card-border bg-card/70 px-5 py-8 shadow-2xl shadow-black/40 backdrop-blur-sm sm:px-10 sm:py-10"
       >
         {screen === "ask" && (
           <AskScreen
@@ -70,7 +70,9 @@ export function InviteFlow({ invite }: { invite: Invite }) {
         {screen === "details" && (
           <DetailsScreen onSubmit={handleSubmit} submitting={submitting} errorMessage={errorMessage} />
         )}
-        {screen === "celebrate" && response && <CelebrateScreen response={response} />}
+        {screen === "celebrate" && response && (
+          <CelebrateScreen response={response} recipientName={invite.recipientName} />
+        )}
       </div>
     </div>
   )
