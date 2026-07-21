@@ -1,19 +1,13 @@
-import { Button } from "@/components/ui/button"
+import { InviteFlow } from "@/components/invite/InviteFlow"
+import { getInviteBySlug } from "@/app/invite/[slug]/actions"
 
-export default function Page() {
+// TEMPORARY dev-only preview — replaced by app/invite/[slug]/page.tsx in Phase 7.
+export default async function Page() {
+  const invite = await getInviteBySlug("my-first-invite")
+  if (!invite) return <div className="p-6 text-foreground">Seed the DB first.</div>
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+    <div className="flex min-h-svh items-center justify-center p-6">
+      <InviteFlow invite={invite} />
     </div>
   )
 }
