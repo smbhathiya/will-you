@@ -7,10 +7,11 @@ import { Heart, Copy, Check, ArrowRight, Utensils, ShieldAlert, Download } from 
 import { Background3DCanvas } from "@/components/3d/Background3DCanvas"
 import { FloatingPetals } from "@/components/animations/FloatingPetals"
 import { ThemeSelector } from "@/components/ThemeSelector"
-import { createInviteAction } from "@/app/actions"
 import { InviteFlow } from "@/components/invite/InviteFlow"
+import { createInviteAction } from "@/app/actions"
 
 const DEFAULT_QUESTIONS = [
+
   "Will you go on a date with me?",
   "Will you be my Valentine?",
   "Will you come to prom with me?",
@@ -73,12 +74,14 @@ export default function Home() {
       <header className="relative z-10 w-full max-w-6xl flex items-center justify-between py-4">
         <div className="flex items-center gap-2.5">
           <div className="flex size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--pink)] to-[var(--gold)] shadow-[0_0_20px_var(--pink)]">
-            <Heart className="size-5 fill-[var(--bg-deep)] text-[var(--bg-deep)]" />
+            <Heart className="size-5 text-white fill-white" />
           </div>
           <span className="font-display text-xl font-bold tracking-tight text-foreground text-glow">
             Will You...
           </span>
         </div>
+
+
         <div className="flex items-center gap-3">
           <a
             href="#create-builder"

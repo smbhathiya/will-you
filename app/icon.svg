@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Outer Vibrant Sunset Gradient Circle Background -->
+    <linearGradient id="gradientCircle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2A6D" />
+      <stop offset="50%" stop-color="#FF5388" />
+      <stop offset="100%" stop-color="#FFD700" />
+    </linearGradient>
+
+    <!-- Inner Dark Velvet Heart Gradient -->
+    <linearGradient id="darkVelvet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D0E2D" />
+      <stop offset="60%" stop-color="#24071A" />
+      <stop offset="100%" stop-color="#12030D" />
+    </linearGradient>
+
+    <!-- Outer Soft Glow Shadow -->
+    <filter id="circleShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#FF2A6D" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- Solid Gradient Circle Badge -->
+  <circle cx="256" cy="256" r="236" fill="url(#gradientCircle)" filter="url(#circleShadow)" />
+
+  <!-- Heart Nudged Slightly Down inside Circle -->
+  <path
+    fill="url(#darkVelvet)"
+    d="M 256 370 C 238 356 142 272 142 184 C 142 132 182 92 232 92 C 257 92 277 105 286 124 C 295 105 315 92 340 92 C 390 92 430 132 430 184 C 430 272 334 356 316 370 C 298 384 274 384 256 370 Z"
+    transform="scale(0.85) translate(13, 66)"
+  />
+</svg>

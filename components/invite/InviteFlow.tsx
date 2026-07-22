@@ -16,6 +16,9 @@ import type { Invite, ResponseData } from "@/lib/types"
 
 type Screen = "ask" | "details" | "celebrate"
 
+
+
+
 export function InviteFlow({
   invite,
   initialResponse,
@@ -90,6 +93,8 @@ export function InviteFlow({
         <div className="absolute -top-7 left-1/2 z-20 flex size-14 -translate-x-1/2 items-center justify-center rounded-full bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] shadow-[0_8px_30px_rgba(255,42,109,0.5)] animate-pulse-glow">
           <Heart className="size-6 fill-[var(--cream)] text-[var(--cream)] animate-bounce" />
         </div>
+
+
 
         <div
           ref={screenRef}

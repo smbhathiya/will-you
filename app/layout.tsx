@@ -1,5 +1,5 @@
 import { Fredoka, Outfit } from "next/font/google"
-import type { Viewport } from "next"
+import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -17,11 +17,23 @@ const outfit = Outfit({
   variable: "--font-body",
 })
 
+export const metadata: Metadata = {
+
+  title: "Will You... | Interactive Date & Valentine Proposal",
+  description: "Create custom interactive date proposals with 3D floating hearts, evasive No button, date planner, and downloadable keepsake PDF date pass!",
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
+}
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 }
+
 
 export default function RootLayout({
   children,
