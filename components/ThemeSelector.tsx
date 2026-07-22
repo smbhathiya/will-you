@@ -13,16 +13,22 @@ export const ROMANTIC_THEMES = [
 export type RomanticThemeId = (typeof ROMANTIC_THEMES)[number]["id"]
 
 export function ThemeSelector() {
-  const [currentTheme, setCurrentTheme] = useState<RomanticThemeId>("velvet-rose")
+  const [currentTheme, setCurrentTheme] = useState<RomanticThemeId>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("will-you-theme") as RomanticThemeId | null
+      if (saved && ROMANTIC_THEMES.some((t) => t.id === saved)) {
+        return saved
+      }
+    }
+    return "velvet-rose"
+  })
+
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
-    const saved = localStorage.getItem("will-you-theme") as RomanticThemeId | null
-    if (saved && ROMANTIC_THEMES.some((t) => t.id === saved)) {
-      setCurrentTheme(saved)
-      document.documentElement.setAttribute("data-theme", saved)
-    }
-  }, [])
+    document.documentElement.setAttribute("data-theme", currentTheme)
+  }, [currentTheme])
+
 
   function handleSelect(themeId: RomanticThemeId) {
     setCurrentTheme(themeId)

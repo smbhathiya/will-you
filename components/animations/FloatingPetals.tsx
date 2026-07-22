@@ -1,6 +1,8 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
+
+
 
 interface Petal {
   id: number
@@ -12,10 +14,8 @@ interface Petal {
 }
 
 export function FloatingPetals() {
-  const [petals, setPetals] = useState<Petal[]>([])
-
-  useEffect(() => {
-    const generated: Petal[] = Array.from({ length: 15 }, (_, i) => ({
+  const [petals] = useState<Petal[]>(() =>
+    Array.from({ length: 15 }, (_, i) => ({
       id: i,
       left: Math.random() * 100,
       size: Math.random() * 14 + 10,
@@ -23,8 +23,8 @@ export function FloatingPetals() {
       delay: Math.random() * 5,
       opacity: Math.random() * 0.4 + 0.2,
     }))
-    setPetals(generated)
-  }, [])
+  )
+
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">

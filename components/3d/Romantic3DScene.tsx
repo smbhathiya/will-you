@@ -82,51 +82,7 @@ function HeartMesh({
   )
 }
 
-function GemDiamond({ position, color }: { position: [number, number, number]; color: string }) {
-  const ref = useRef<THREE.Mesh>(null)
 
-  useFrame((_, delta) => {
-    if (ref.current) {
-      ref.current.rotation.x += delta * 0.5
-      ref.current.rotation.y += delta * 0.7
-    }
-  })
-
-  return (
-    <Float speed={2} rotationIntensity={1.2} floatIntensity={1.2}>
-      <mesh ref={ref} position={position} scale={0.45}>
-        <octahedronGeometry args={[1, 0]} />
-        <MeshWobbleMaterial
-          color={color}
-          factor={0.2}
-          speed={1.5}
-          roughness={0.1}
-          metalness={0.9}
-        />
-      </mesh>
-    </Float>
-  )
-}
-
-function GoldenRing({ position }: { position: [number, number, number] }) {
-  const ref = useRef<THREE.Mesh>(null)
-
-  useFrame((_, delta) => {
-    if (ref.current) {
-      ref.current.rotation.x += delta * 0.3
-      ref.current.rotation.z += delta * 0.5
-    }
-  })
-
-  return (
-    <Float speed={1.2} rotationIntensity={0.9} floatIntensity={1}>
-      <mesh ref={ref} position={position} scale={0.35}>
-        <torusGeometry args={[1, 0.25, 16, 32]} />
-        <meshStandardMaterial color="#ffd700" roughness={0.15} metalness={0.95} />
-      </mesh>
-    </Float>
-  )
-}
 
 function InteractiveSceneGroup() {
   const groupRef = useRef<THREE.Group>(null)
