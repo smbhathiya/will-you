@@ -15,7 +15,9 @@ const CelebrationScene = dynamic(() => import("@/components/invite/CelebrationSc
 })
 
 function formatDate(dateStr: string) {
-  const date = new Date(`${dateStr}T00:00:00`)
+  if (!dateStr) return "Upcoming Date"
+  const date = new Date(dateStr.includes("T") ? dateStr : `${dateStr}T00:00:00`)
+  if (isNaN(date.getTime())) return dateStr
   return date.toLocaleDateString(undefined, {
     weekday: "long",
     month: "long",
@@ -25,9 +27,12 @@ function formatDate(dateStr: string) {
 }
 
 function formatTime(timeStr: string) {
+  if (!timeStr) return "7:00 PM"
+  if (timeStr.includes("AM") || timeStr.includes("PM")) return timeStr
   const [hours, minutes] = timeStr.split(":").map(Number)
+  if (isNaN(hours)) return timeStr
   const date = new Date()
-  date.setHours(hours, minutes, 0, 0)
+  date.setHours(hours, minutes || 0, 0, 0)
   return date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
 }
 
@@ -99,7 +104,7 @@ export function CelebrateScreen({
   return (
     <div ref={containerRef} className="flex flex-col items-center gap-5 text-center">
       {/* 3D Header Scene */}
-      <div className="relative h-36 w-full overflow-hidden rounded-3xl border border-card-border shadow-inner">
+      <div className="relative h-36 w-full overflow-hidden rounded-xl border border-card-border shadow-inner">
         {reducedMotion ? (
           <div className="size-full bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] opacity-60" />
         ) : (
@@ -126,7 +131,7 @@ export function CelebrateScreen({
       {/* Styled Ticket Card */}
       <div
         data-stagger
-        className="w-full space-y-3.5 rounded-3xl border border-[var(--pink)]/30 bg-input/40 p-5 text-left backdrop-blur-md relative overflow-hidden"
+        className="w-full space-y-3.5 rounded-xl border border-[var(--pink)]/30 bg-input/40 p-5 text-left backdrop-blur-md relative overflow-hidden"
       >
         <div className="border-b border-card-border pb-2 text-xs font-semibold text-[var(--gold)] uppercase tracking-wider flex items-center justify-between">
           <span className="flex items-center gap-1.5">
@@ -160,7 +165,7 @@ export function CelebrateScreen({
         disabled={downloading}
         className={cn(
           buttonVariants({ variant: "default" }),
-          "font-display h-14 w-full gap-2 rounded-2.5xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-60 transition-all flex items-center justify-center"
+          "font-display h-14 w-full gap-2 rounded-xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-60 transition-all flex items-center justify-center"
         )}
       >
         <Download className="size-4" />
@@ -171,6 +176,7 @@ export function CelebrateScreen({
 }
 
 function SummaryRow({
+
   icon,
   label,
   value,

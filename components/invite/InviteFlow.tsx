@@ -23,27 +23,26 @@ export function InviteFlow({
   invite: Invite
   initialResponse?: ResponseData | null
 }) {
-  const [screen, setScreen] = useState<Screen>(initialResponse ? "celebrate" : "ask")
-  const [dodgeCount, setDodgeCount] = useState(0)
-  const [response, setResponse] = useState<ResponseData | null>(initialResponse ?? null)
-  const [submitting, setSubmitting] = useState(false)
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  const screenRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!response && typeof window !== "undefined") {
+  const [response, setResponse] = useState<ResponseData | null>(() => {
+    if (initialResponse) return initialResponse
+    if (typeof window !== "undefined") {
       const localData = localStorage.getItem(`invite-response-${invite.id}`)
       if (localData) {
         try {
-          const parsed = JSON.parse(localData)
-          setResponse(parsed)
-          setScreen("celebrate")
+          return JSON.parse(localData)
         } catch {
-          // Ignore invalid JSON
+          return null
         }
       }
     }
-  }, [invite.id, response])
+    return null
+  })
+
+  const [screen, setScreen] = useState<Screen>(() => (response ? "celebrate" : "ask"))
+  const [dodgeCount, setDodgeCount] = useState(0)
+  const [submitting, setSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const screenRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!screenRef.current) return
@@ -53,6 +52,7 @@ export function InviteFlow({
       { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power2.out" }
     )
   }, [screen])
+
 
   async function handleSubmit(data: ResponseData) {
     setSubmitting(true)
@@ -93,8 +93,9 @@ export function InviteFlow({
 
         <div
           ref={screenRef}
-          className="card-romantic w-full rounded-[36px] px-6 py-10 shadow-2xl sm:px-10 sm:py-12 relative overflow-hidden"
+          className="card-romantic w-full rounded-2xl px-6 py-10 shadow-2xl sm:px-10 sm:py-12 relative overflow-hidden"
         >
+
           <div className="absolute -top-24 -right-24 size-48 rounded-full bg-[var(--pink)]/15 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-24 -left-24 size-48 rounded-full bg-[var(--gold)]/15 blur-3xl pointer-events-none" />
 

@@ -78,8 +78,9 @@
     --border: var(--card-border);
     --input: rgba(255, 117, 151, 0.15);
     --ring: var(--pink-soft);
-    --radius: 24px;
+    --radius: 16px;
 }
+
 
 [data-theme="sweet-blush"] {
     --bg-deep: #200e17;

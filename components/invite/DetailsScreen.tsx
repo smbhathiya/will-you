@@ -107,12 +107,13 @@ export function DetailsScreen({
         disabled={!isComplete || submitting}
         className={cn(
           buttonVariants({ variant: "default" }),
-          "font-display h-15 w-full rounded-2.5xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-40 disabled:shadow-none transition-all flex items-center justify-center gap-2"
+          "font-display h-15 w-full rounded-2xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-40 disabled:shadow-none transition-all flex items-center justify-center gap-2"
         )}
       >
         <span>{submitting ? "Locking in details..." : "Confirm Our Date"}</span>
         <Heart className="size-4.5 fill-[var(--bg-deep)] text-[var(--bg-deep)]" />
       </button>
+
     </form>
   )
 }

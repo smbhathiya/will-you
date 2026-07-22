@@ -129,7 +129,6 @@ export function AskScreen({
     <div className="flex flex-col items-center gap-8 text-center">
       <div className="inline-flex items-center gap-2 rounded-full border border-[var(--pink)]/30 bg-[var(--pink)]/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[var(--pink)] backdrop-blur-md">
         <span>Romantic Proposal</span>
-        {dodgeCount > 0 && <span className="opacity-80">• {dodgeCount} dodges</span>}
       </div>
 
 
@@ -158,8 +157,9 @@ export function AskScreen({
           }}
           className={cn(
             buttonVariants({ variant: "default" }),
-            "font-display h-16 rounded-3xl border-none bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] px-10 text-xl font-bold text-[var(--bg-deep)] shadow-[0_10px_35px_-5px_var(--pink)] hover:brightness-110 animate-pulse-glow flex items-center gap-2"
+            "font-display h-15 rounded-xl border-none bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] px-10 text-lg font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_-5px_var(--pink)] hover:brightness-110 animate-pulse-glow flex items-center gap-2"
           )}
+
           style={{ willChange: "transform" }}
         >
           <span>Yes</span>
