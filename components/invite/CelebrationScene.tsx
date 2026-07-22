@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { Canvas } from "@react-three/fiber"
-import { Float, Sparkles } from "@react-three/drei"
+import { Float } from "@react-three/drei"
 import * as THREE from "three"
 
 const HEART_POSITIONS: Array<[number, number, number]> = [
@@ -54,14 +54,12 @@ function FloatingHeart({
 
 export default function CelebrationScene() {
   const [narrow] = useState(() => typeof window !== "undefined" && window.innerWidth < 500)
-  const particleCount = narrow ? 35 : 80
   const heartCount = narrow ? 3 : HEART_POSITIONS.length
 
   return (
     <Canvas camera={{ position: [0, 0, 6], fov: 45 }} dpr={[1, 1.5]}>
       <ambientLight intensity={0.8} />
       <pointLight position={[5, 5, 5]} intensity={40} color="#ff9bb3" />
-      <Sparkles count={particleCount} scale={[6, 4, 4]} size={3} speed={0.4} color="#ffd166" />
       {HEART_POSITIONS.slice(0, heartCount).map((position, index) => (
         <FloatingHeart
           key={index}
@@ -72,3 +70,4 @@ export default function CelebrationScene() {
     </Canvas>
   )
 }
+

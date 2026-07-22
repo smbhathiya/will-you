@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
-import { Heart, Sparkles } from "lucide-react"
+import { Heart } from "lucide-react"
+
 
 import { AskScreen } from "@/components/invite/AskScreen"
 import { DetailsScreen } from "@/components/invite/DetailsScreen"

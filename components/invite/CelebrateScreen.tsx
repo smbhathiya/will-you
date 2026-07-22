@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import dynamic from "next/dynamic"
 import gsap from "gsap"
-import { Download } from "lucide-react"
+import { Download, Heart, Ticket, Calendar, Clock, Utensils, CheckCircle2 } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -88,7 +88,7 @@ export function CelebrateScreen({
       const url = URL.createObjectURL(blob)
       const a = document.createElement("a")
       a.href = url
-      a.download = "our-date.pdf"
+      a.download = "our-date-pass.pdf"
       a.click()
       URL.revokeObjectURL(url)
     } finally {
@@ -98,7 +98,8 @@ export function CelebrateScreen({
 
   return (
     <div ref={containerRef} className="flex flex-col items-center gap-5 text-center">
-      <div className="relative h-40 w-full overflow-hidden rounded-3xl border border-card-border shadow-inner">
+      {/* 3D Header Scene */}
+      <div className="relative h-36 w-full overflow-hidden rounded-3xl border border-card-border shadow-inner">
         {reducedMotion ? (
           <div className="size-full bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] opacity-60" />
         ) : (
@@ -106,29 +107,52 @@ export function CelebrateScreen({
         )}
       </div>
 
-      <div data-stagger className="text-4xl animate-bounce">
-        🎉 💖 🍾
+      {/* Confirmation Badge & Headline */}
+      <div data-stagger className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pink)]/30 bg-[var(--pink)]/15 px-3.5 py-1 text-xs font-semibold text-[var(--pink)] backdrop-blur-md">
+        <CheckCircle2 className="size-3.5 text-[var(--pink)]" />
+        <span>Date Confirmed</span>
       </div>
-      <h1 data-stagger className="font-display text-3xl font-bold text-foreground text-glow sm:text-4xl">
-        It&apos;s Official! It&apos;s a Date!
-      </h1>
-      <p data-stagger className="text-xs sm:text-sm text-muted-foreground">
-        {recipientName ? `Can't wait for our special date, ${recipientName}!` : "Can't wait for our special date!"}
-      </p>
 
+      <div data-stagger className="space-y-1">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground text-glow flex items-center justify-center gap-2">
+          It&apos;s Official! It&apos;s a Date!
+          <Heart className="size-6 fill-[var(--pink)] text-[var(--pink)] animate-bounce" />
+        </h1>
+        <p className="text-xs sm:text-sm text-muted-foreground">
+          {recipientName ? `Can't wait for our special date, ${recipientName}!` : "Can't wait for our special date!"}
+        </p>
+      </div>
+
+      {/* Styled Ticket Card */}
       <div
         data-stagger
-        className="w-full space-y-3 rounded-2.5xl border border-[var(--pink)]/30 bg-input/30 p-5 text-left backdrop-blur-md"
+        className="w-full space-y-3.5 rounded-3xl border border-[var(--pink)]/30 bg-input/40 p-5 text-left backdrop-blur-md relative overflow-hidden"
       >
         <div className="border-b border-card-border pb-2 text-xs font-semibold text-[var(--gold)] uppercase tracking-wider flex items-center justify-between">
-          <span>Date Reservation Ticket</span>
-          <span>VIP Pass</span>
+          <span className="flex items-center gap-1.5">
+            <Ticket className="size-3.5" /> Date Reservation Pass
+          </span>
+          <span className="font-mono text-[10px] opacity-70">#LOVE-2026</span>
         </div>
-        <SummaryRow label="Date" value={formatDate(response.date)} />
-        <SummaryRow label="Time" value={formatTime(response.time)} />
-        <SummaryRow label="Food Choice" value={getFoodLabel(response.foodChoice)} />
+
+        <SummaryRow
+          icon={<Calendar className="size-4 text-[var(--pink)]" />}
+          label="Date"
+          value={formatDate(response.date)}
+        />
+        <SummaryRow
+          icon={<Clock className="size-4 text-[var(--gold)]" />}
+          label="Time"
+          value={formatTime(response.time)}
+        />
+        <SummaryRow
+          icon={<Utensils className="size-4 text-[var(--pink-soft)]" />}
+          label="Food Choice"
+          value={getFoodLabel(response.foodChoice)}
+        />
       </div>
 
+      {/* Download Action Button */}
       <button
         data-stagger
         type="button"
@@ -136,22 +160,35 @@ export function CelebrateScreen({
         disabled={downloading}
         className={cn(
           buttonVariants({ variant: "default" }),
-          "font-display h-15 w-full gap-2 rounded-2.5xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-60 transition-all"
+          "font-display h-14 w-full gap-2 rounded-2.5xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-60 transition-all flex items-center justify-center"
         )}
       >
         <Download className="size-4" />
-        {downloading ? "Generating PDF Pass..." : "Download Keepsake PDF Pass 🎟️"}
+        <span>{downloading ? "Generating PDF Pass..." : "Download Keepsake PDF Pass"}</span>
       </button>
     </div>
   )
 }
 
-function SummaryRow({ label, value }: { label: string; value: string }) {
+function SummaryRow({
+  icon,
+  label,
+  value,
+}: {
+  icon: React.ReactNode
+  label: string
+  value: string
+}) {
   return (
     <div className="flex items-center justify-between gap-3 text-sm">
-      <span className="text-muted-foreground">{label}</span>
-      <span className="font-semibold text-foreground text-glow">{value}</span>
+      <div className="flex items-center gap-2 text-muted-foreground">
+        {icon}
+        <span className="text-xs sm:text-sm font-medium">{label}</span>
+      </div>
+      <span className="font-semibold text-foreground text-glow text-xs sm:text-sm">{value}</span>
     </div>
   )
 }
+
+
 

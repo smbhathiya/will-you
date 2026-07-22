@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Heart, Sparkles, Copy, Check, ArrowRight, Utensils, ShieldAlert, Download } from "lucide-react"
+import { Heart, Copy, Check, ArrowRight, Utensils, ShieldAlert, Download } from "lucide-react"
 
 import { Background3DCanvas } from "@/components/3d/Background3DCanvas"
 import { FloatingPetals } from "@/components/animations/FloatingPetals"
@@ -11,11 +11,12 @@ import { createInviteAction } from "@/app/actions"
 import { InviteFlow } from "@/components/invite/InviteFlow"
 
 const DEFAULT_QUESTIONS = [
-  "Will you go on a date with me? 🌹",
-  "Will you be my Valentine? 💖",
-  "Will you come to prom with me? ✨",
-  "Will you let me buy you dinner? 🍕",
+  "Will you go on a date with me?",
+  "Will you be my Valentine?",
+  "Will you come to prom with me?",
+  "Will you let me buy you dinner?",
 ]
+
 
 export default function Home() {
   const [recipientName, setRecipientName] = useState("Sweetheart")
@@ -161,7 +162,6 @@ export default function Home() {
                 disabled={isCreating}
                 className="w-full h-14 rounded-2xl bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] font-display text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 active:scale-[0.99] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
               >
-                <Sparkles className="size-5" />
                 {isCreating ? "Generating Link..." : "Create & Get Share Link"}
               </button>
             </form>
@@ -207,7 +207,6 @@ export default function Home() {
           <div className="w-full max-w-md">
             <div className="mb-3 text-center">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--pink)] bg-[var(--pink)]/10 px-3 py-1 rounded-full border border-[var(--pink)]/20">
-                <Sparkles className="size-3" /> Live Demo Preview
               </span>
             </div>
             <InviteFlow invite={demoInvite} />
@@ -236,12 +235,15 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="relative z-10 w-full max-w-6xl py-6 border-t border-card-border flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-4">
-        <p>Made with 💖 for unforgettable date proposals.</p>
+        <p className="flex items-center gap-1.5">
+          Made with <Heart className="size-3.5 fill-[var(--pink)] text-[var(--pink)]" /> for unforgettable date proposals.
+        </p>
         <p className="font-mono">Theme switchable • 3D R3F Graphics</p>
       </footer>
     </main>
   )
 }
+
 
 function FeatureCard({
   icon,

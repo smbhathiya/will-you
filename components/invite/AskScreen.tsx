@@ -2,9 +2,11 @@
 
 import { useCallback, useRef, useState } from "react"
 import gsap from "gsap"
+import { Heart, XCircle } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+
 
 const STAGES = [
   {
@@ -36,7 +38,7 @@ const STAGES = [
     subtitle: "Can you even miss it?",
   },
   {
-    title: "Okay, last one. Just say yes already 🥺",
+    title: "Okay, last one. Just say yes already!",
     subtitle: "The “no” button has officially given up.",
   },
 ]
@@ -126,9 +128,10 @@ export function AskScreen({
   return (
     <div className="flex flex-col items-center gap-8 text-center">
       <div className="inline-flex items-center gap-2 rounded-full border border-[var(--pink)]/30 bg-[var(--pink)]/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[var(--pink)] backdrop-blur-md">
-        <span>✨ Romantic Proposal</span>
+        <span>Romantic Proposal</span>
         {dodgeCount > 0 && <span className="opacity-80">• {dodgeCount} dodges</span>}
       </div>
+
 
       <div className="space-y-3">
         <h1 className="font-display text-3xl font-semibold text-balance text-foreground text-glow sm:text-4xl">
@@ -155,11 +158,12 @@ export function AskScreen({
           }}
           className={cn(
             buttonVariants({ variant: "default" }),
-            "font-display h-16 rounded-3xl border-none bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] px-10 text-xl font-bold text-[var(--bg-deep)] shadow-[0_10px_35px_-5px_var(--pink)] hover:brightness-110 animate-pulse-glow"
+            "font-display h-16 rounded-3xl border-none bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] px-10 text-xl font-bold text-[var(--bg-deep)] shadow-[0_10px_35px_-5px_var(--pink)] hover:brightness-110 animate-pulse-glow flex items-center gap-2"
           )}
           style={{ willChange: "transform" }}
         >
-          Yes! 💖
+          <span>Yes</span>
+          <Heart className="size-5 fill-[var(--bg-deep)] text-[var(--bg-deep)]" />
         </button>
         <button
           ref={noRef}
@@ -170,7 +174,7 @@ export function AskScreen({
           aria-label="No"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "min-h-[44px] min-w-[44px] touch-none border-card-border bg-card/40 text-muted-foreground hover:bg-card/60 backdrop-blur-md"
+            "min-h-[44px] min-w-[44px] touch-none border-card-border bg-card/40 text-muted-foreground hover:bg-card/60 backdrop-blur-md flex items-center gap-1.5"
           )}
           style={{
             fontSize: `${noFontSize}px`,
@@ -183,10 +187,12 @@ export function AskScreen({
             willChange: "transform",
           }}
         >
-          No 🙈
+          <span>No</span>
+          <XCircle className="size-3.5 opacity-60" />
         </button>
       </div>
     </div>
   )
 }
+
 

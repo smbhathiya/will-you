@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { Heart } from "lucide-react"
 
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -39,8 +40,9 @@ export function DetailsScreen({
     >
       <div className="space-y-1.5">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gold)]/30 bg-[var(--gold)]/10 px-3 py-0.5 text-xs font-semibold text-[var(--gold)]">
-          🎉 She Said Yes!
+          <span>She Said Yes!</span>
         </div>
+
         <h1 className="font-display text-xl font-semibold text-foreground text-glow sm:text-2xl">
           Perfect! Let&apos;s lock in our date.
         </h1>
@@ -73,23 +75,26 @@ export function DetailsScreen({
           </Label>
           <RadioGroup value={foodChoice} onValueChange={(value) => setFoodChoice(String(value))}>
             <div className="grid grid-cols-2 gap-2.5 min-[400px]:grid-cols-3">
-              {FOOD_OPTIONS.map((option) => (
-                <label
-                  key={option.value}
-                  htmlFor={`food-${option.value}`}
-                  className="has-data-checked:border-[var(--pink)] has-data-checked:bg-[var(--pink)]/20 has-data-checked:ring-2 has-data-checked:ring-[var(--pink)]/50 relative flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-2xl border border-border bg-input/30 px-2 py-3 text-center transition-all hover:scale-105 hover:bg-input/50 cursor-pointer"
-                >
-                  <RadioGroupItem
-                    id={`food-${option.value}`}
-                    value={option.value}
-                    className="absolute inset-0 z-0 size-full rounded-2xl border-none bg-transparent after:inset-0 data-checked:bg-transparent"
-                  />
-                  <span className="pointer-events-none relative z-10 flex flex-col items-center gap-1">
-                    <span className="text-2xl sm:text-3xl">{option.emoji}</span>
-                    <span className="text-xs font-medium text-foreground">{option.label}</span>
-                  </span>
-                </label>
-              ))}
+              {FOOD_OPTIONS.map((option) => {
+                const IconComponent = option.icon
+                return (
+                  <label
+                    key={option.value}
+                    htmlFor={`food-${option.value}`}
+                    className="has-data-checked:border-[var(--pink)] has-data-checked:bg-[var(--pink)]/20 has-data-checked:ring-2 has-data-checked:ring-[var(--pink)]/50 relative flex min-h-[72px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-border bg-input/30 px-2 py-3 text-center transition-all hover:scale-105 hover:bg-input/50 cursor-pointer"
+                  >
+                    <RadioGroupItem
+                      id={`food-${option.value}`}
+                      value={option.value}
+                      className="absolute inset-0 z-0 size-full rounded-2xl border-none bg-transparent after:inset-0 data-checked:bg-transparent"
+                    />
+                    <span className="pointer-events-none relative z-10 flex flex-col items-center gap-1.5">
+                      <IconComponent className="size-6 text-[var(--pink)]" />
+                      <span className="text-xs font-medium text-foreground">{option.label}</span>
+                    </span>
+                  </label>
+                )
+              })}
             </div>
           </RadioGroup>
         </div>
@@ -102,13 +107,15 @@ export function DetailsScreen({
         disabled={!isComplete || submitting}
         className={cn(
           buttonVariants({ variant: "default" }),
-          "font-display h-15 w-full rounded-2.5xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-40 disabled:shadow-none transition-all"
+          "font-display h-15 w-full rounded-2.5xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-40 disabled:shadow-none transition-all flex items-center justify-center gap-2"
         )}
       >
-        {submitting ? "Locking in details..." : "Confirm Our Date 💖"}
+        <span>{submitting ? "Locking in details..." : "Confirm Our Date"}</span>
+        <Heart className="size-4.5 fill-[var(--bg-deep)] text-[var(--bg-deep)]" />
       </button>
     </form>
   )
 }
+
 
 

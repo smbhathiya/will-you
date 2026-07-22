@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
-import { Float, Sparkles, MeshWobbleMaterial } from "@react-three/drei"
+import { Float, MeshWobbleMaterial } from "@react-three/drei"
 import * as THREE from "three"
 
 // 3D Heart Geometry Generator
@@ -168,10 +168,10 @@ export default function Romantic3DScene() {
       <pointLight position={[6, 6, 5]} intensity={35} color="#ff7597" />
       <pointLight position={[-6, -6, 3]} intensity={25} color="#ffd700" />
       <directionalLight position={[0, 10, 5]} intensity={1.2} color="#ffffff" />
-      <Sparkles count={30} scale={[14, 10, 6]} size={2.5} speed={0.3} color="#ffd700" />
       <InteractiveSceneGroup />
     </Canvas>
   )
 }
+
 
 
