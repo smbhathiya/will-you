@@ -23,10 +23,10 @@
   <!-- Solid Gradient Circle Badge -->
   <circle cx="256" cy="256" r="236" fill="url(#gradientCircle)" filter="url(#circleShadow)" />
 
-  <!-- Perfectly Centered Smooth Rounded-Bottom Heart -->
+  <!-- Heart Nudged Slightly Down inside Circle -->
   <path
     fill="url(#darkVelvet)"
     d="M 256 370 C 238 356 142 272 142 184 C 142 132 182 92 232 92 C 257 92 277 105 286 124 C 295 105 315 92 340 92 C 390 92 430 132 430 184 C 430 272 334 356 316 370 C 298 384 274 384 256 370 Z"
-    transform="scale(0.85) translate(13, 54)"
+    transform="scale(0.85) translate(13, 66)"
   />
 </svg>
