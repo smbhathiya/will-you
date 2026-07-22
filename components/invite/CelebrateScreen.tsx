@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import dynamic from "next/dynamic"
 import gsap from "gsap"
 import { Download } from "lucide-react"
@@ -31,6 +31,20 @@ function formatTime(timeStr: string) {
   return date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
 }
 
+function subscribeToReducedMotion(callback: () => void) {
+  const mql = window.matchMedia("(prefers-reduced-motion: reduce)")
+  mql.addEventListener("change", callback)
+  return () => mql.removeEventListener("change", callback)
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}
+
+function getReducedMotionServerSnapshot() {
+  return true
+}
+
 export function CelebrateScreen({
   response,
   recipientName,
@@ -39,13 +53,12 @@ export function CelebrateScreen({
   recipientName?: string | null
 }) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const [reducedMotion, setReducedMotion] = useState(true)
+  const reducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  )
   const [downloading, setDownloading] = useState(false)
-
-  useEffect(() => {
-    const mql = window.matchMedia("(prefers-reduced-motion: reduce)")
-    setReducedMotion(mql.matches)
-  }, [])
 
   useEffect(() => {
     if (!containerRef.current) return
@@ -85,7 +98,7 @@ export function CelebrateScreen({
 
   return (
     <div ref={containerRef} className="flex flex-col items-center gap-5 text-center">
-      <div className="relative h-36 w-full overflow-hidden rounded-3xl">
+      <div className="relative h-40 w-full overflow-hidden rounded-3xl border border-card-border shadow-inner">
         {reducedMotion ? (
           <div className="size-full bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] opacity-60" />
         ) : (
@@ -93,20 +106,27 @@ export function CelebrateScreen({
         )}
       </div>
 
-      <div data-stagger className="text-4xl">
-        🎉
+      <div data-stagger className="text-4xl animate-bounce">
+        🎉 💖 🍾
       </div>
-      <h1 data-stagger className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
-        It&apos;s a date!
+      <h1 data-stagger className="font-display text-3xl font-bold text-foreground text-glow sm:text-4xl">
+        It&apos;s Official! It&apos;s a Date!
       </h1>
+      <p data-stagger className="text-xs sm:text-sm text-muted-foreground">
+        {recipientName ? `Can't wait for our special date, ${recipientName}!` : "Can't wait for our special date!"}
+      </p>
 
       <div
         data-stagger
-        className="w-full space-y-2 rounded-2xl border border-card-border bg-input/20 p-4 text-left"
+        className="w-full space-y-3 rounded-2.5xl border border-[var(--pink)]/30 bg-input/30 p-5 text-left backdrop-blur-md"
       >
+        <div className="border-b border-card-border pb-2 text-xs font-semibold text-[var(--gold)] uppercase tracking-wider flex items-center justify-between">
+          <span>Date Reservation Ticket</span>
+          <span>VIP Pass</span>
+        </div>
         <SummaryRow label="Date" value={formatDate(response.date)} />
         <SummaryRow label="Time" value={formatTime(response.time)} />
-        <SummaryRow label="Food" value={getFoodLabel(response.foodChoice)} />
+        <SummaryRow label="Food Choice" value={getFoodLabel(response.foodChoice)} />
       </div>
 
       <button
@@ -116,11 +136,11 @@ export function CelebrateScreen({
         disabled={downloading}
         className={cn(
           buttonVariants({ variant: "default" }),
-          "font-display h-14 w-full gap-2 rounded-3xl border-none bg-gradient-to-br from-[var(--pink)] to-[var(--pink-soft)] text-[var(--bg-deep)] shadow-[0_10px_30px_-8px_var(--pink)] hover:brightness-105 disabled:opacity-60"
+          "font-display h-15 w-full gap-2 rounded-2.5xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-60 transition-all"
         )}
       >
         <Download className="size-4" />
-        {downloading ? "Preparing..." : "Download as PDF"}
+        {downloading ? "Generating PDF Pass..." : "Download Keepsake PDF Pass 🎟️"}
       </button>
     </div>
   )
@@ -128,9 +148,10 @@ export function CelebrateScreen({
 
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-3">
-      <span className="text-sm text-muted-foreground">{label}</span>
-      <span className="font-medium text-foreground">{value}</span>
+    <div className="flex items-center justify-between gap-3 text-sm">
+      <span className="text-muted-foreground">{label}</span>
+      <span className="font-semibold text-foreground text-glow">{value}</span>
     </div>
   )
 }
+

@@ -7,14 +7,9 @@ import { Label } from "@/components/ui/label"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { FOOD_OPTIONS } from "@/lib/food-options"
+import { RomanticDatePicker } from "@/components/invite/RomanticDatePicker"
+import { TimeSelectDropdown } from "@/components/invite/TimeSelectDropdown"
 import type { ResponseData } from "@/lib/types"
-
-function todayString() {
-  const now = new Date()
-  const offset = now.getTimezoneOffset()
-  const local = new Date(now.getTime() - offset * 60 * 1000)
-  return local.toISOString().slice(0, 10)
-}
 
 export function DetailsScreen({
   onSubmit,
@@ -26,7 +21,7 @@ export function DetailsScreen({
   errorMessage?: string | null
 }) {
   const [date, setDate] = useState("")
-  const [time, setTime] = useState("")
+  const [time, setTime] = useState("19:00") // Default to 7:00 PM Candlelight Dinner
   const [foodChoice, setFoodChoice] = useState("")
 
   const isComplete = Boolean(date && time && foodChoice)
@@ -43,58 +38,55 @@ export function DetailsScreen({
       className="flex w-full max-w-sm flex-col items-center gap-6 text-center"
     >
       <div className="space-y-1.5">
-        <h1 className="font-display text-xl font-semibold text-foreground sm:text-2xl">
-          Perfect! Let&apos;s lock in the details.
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gold)]/30 bg-[var(--gold)]/10 px-3 py-0.5 text-xs font-semibold text-[var(--gold)]">
+          🎉 She Said Yes!
+        </div>
+        <h1 className="font-display text-xl font-semibold text-foreground text-glow sm:text-2xl">
+          Perfect! Let&apos;s lock in our date.
         </h1>
-        <p className="text-sm text-muted-foreground">
-          Pick a date, a time, and what we&apos;re eating.
+        <p className="text-xs sm:text-sm text-muted-foreground">
+          Pick a date, time slot, and delicious food choice!
         </p>
       </div>
 
-      <div className="flex w-full flex-col gap-3">
-        <div className="flex flex-col gap-2 text-left">
-          <Label htmlFor="invite-date">Date</Label>
-          <input
-            id="invite-date"
-            type="date"
-            required
-            min={todayString()}
-            value={date}
-            onChange={(event) => setDate(event.target.value)}
-            className="h-14 rounded-2xl border border-border bg-input/40 px-4 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
-          />
+      <div className="flex w-full flex-col gap-4">
+        {/* Custom Romantic Date Picker */}
+        <div className="flex flex-col gap-1.5 text-left">
+          <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+            Select Date
+          </Label>
+          <RomanticDatePicker selectedDate={date} onSelectDate={(d) => setDate(d)} />
         </div>
 
-        <div className="flex flex-col gap-2 text-left">
-          <Label htmlFor="invite-time">Time</Label>
-          <input
-            id="invite-time"
-            type="time"
-            required
-            value={time}
-            onChange={(event) => setTime(event.target.value)}
-            className="h-14 rounded-2xl border border-border bg-input/40 px-4 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
-          />
+        {/* Custom Time Slot Dropdown */}
+        <div className="flex flex-col gap-1.5 text-left">
+          <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+            Select Time
+          </Label>
+          <TimeSelectDropdown selectedTime={time} onSelectTime={(t) => setTime(t)} />
         </div>
 
+        {/* Food Choice Grid */}
         <div className="flex flex-col gap-2 text-left">
-          <Label>Food</Label>
+          <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+            Food & Cuisine
+          </Label>
           <RadioGroup value={foodChoice} onValueChange={(value) => setFoodChoice(String(value))}>
-            <div className="grid grid-cols-2 gap-3 min-[400px]:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2.5 min-[400px]:grid-cols-3">
               {FOOD_OPTIONS.map((option) => (
                 <label
                   key={option.value}
                   htmlFor={`food-${option.value}`}
-                  className="has-data-checked:border-primary has-data-checked:bg-primary/10 has-data-checked:ring-2 has-data-checked:ring-primary/40 relative flex min-h-[68px] flex-col items-center justify-center gap-1 rounded-2xl border border-border bg-input/20 px-2 py-3.5 text-center transition-colors"
+                  className="has-data-checked:border-[var(--pink)] has-data-checked:bg-[var(--pink)]/20 has-data-checked:ring-2 has-data-checked:ring-[var(--pink)]/50 relative flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-2xl border border-border bg-input/30 px-2 py-3 text-center transition-all hover:scale-105 hover:bg-input/50 cursor-pointer"
                 >
                   <RadioGroupItem
                     id={`food-${option.value}`}
                     value={option.value}
                     className="absolute inset-0 z-0 size-full rounded-2xl border-none bg-transparent after:inset-0 data-checked:bg-transparent"
                   />
-                  <span className="pointer-events-none relative z-10 flex flex-col items-center gap-1.5">
-                    <span className="text-3xl">{option.emoji}</span>
-                    <span className="text-sm font-medium text-foreground">{option.label}</span>
+                  <span className="pointer-events-none relative z-10 flex flex-col items-center gap-1">
+                    <span className="text-2xl sm:text-3xl">{option.emoji}</span>
+                    <span className="text-xs font-medium text-foreground">{option.label}</span>
                   </span>
                 </label>
               ))}
@@ -103,18 +95,20 @@ export function DetailsScreen({
         </div>
       </div>
 
-      {errorMessage && <p className="text-sm text-destructive">{errorMessage}</p>}
+      {errorMessage && <p className="text-xs font-medium text-destructive">{errorMessage}</p>}
 
       <button
         type="submit"
         disabled={!isComplete || submitting}
         className={cn(
           buttonVariants({ variant: "default" }),
-          "font-display h-16 w-full rounded-3xl border-none bg-gradient-to-br from-[var(--pink)] to-[var(--pink-soft)] text-lg text-[var(--bg-deep)] shadow-[0_10px_30px_-8px_var(--pink)] hover:brightness-105 disabled:opacity-40 disabled:shadow-none"
+          "font-display h-15 w-full rounded-2.5xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-40 disabled:shadow-none transition-all"
         )}
       >
-        {submitting ? "Saving..." : "Confirm the date"}
+        {submitting ? "Locking in details..." : "Confirm Our Date 💖"}
       </button>
     </form>
   )
 }
+
+

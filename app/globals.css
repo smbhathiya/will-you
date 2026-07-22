@@ -48,103 +48,177 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-    /* raw palette, for direct use in custom gradients/backgrounds */
-    --bg-deep: #241132;
-    --bg-mid: #3a1e4e;
-    --bg-mid-2: #4a2560;
-    --pink: #ff6f91;
-    --pink-soft: #ff9bb3;
-    --gold: #ffd166;
-    --cream: #fff3e8;
-    --muted-text: #c9b8d9;
-    --card-border: rgba(255, 255, 255, 0.08);
+:root,
+[data-theme="velvet-rose"] {
+    --bg-deep: #1a0814;
+    --bg-mid: #2d1024;
+    --bg-mid-2: #421634;
+    --pink: #ff2a6d;
+    --pink-soft: #ff7597;
+    --gold: #ffd700;
+    --cream: #fff0f5;
+    --muted-text: #e0b0cf;
+    --card-border: rgba(255, 42, 109, 0.25);
 
     --background: var(--bg-deep);
     --foreground: var(--cream);
-    --card: #2f1a40;
+    --card: rgba(45, 16, 36, 0.75);
     --card-foreground: var(--cream);
-    --popover: #2f1a40;
+    --popover: #2d1024;
     --popover-foreground: var(--cream);
     --primary: var(--pink);
-    --primary-foreground: var(--bg-deep);
+    --primary-foreground: #ffffff;
     --secondary: var(--bg-mid-2);
     --secondary-foreground: var(--cream);
     --muted: var(--bg-mid);
     --muted-foreground: var(--muted-text);
     --accent: var(--gold);
-    --accent-foreground: var(--bg-deep);
+    --accent-foreground: #1a0814;
     --destructive: oklch(0.704 0.191 22.216);
     --border: var(--card-border);
-    --input: rgba(255, 255, 255, 0.12);
+    --input: rgba(255, 117, 151, 0.15);
     --ring: var(--pink-soft);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 22px;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --radius: 24px;
 }
 
-.dark {
+[data-theme="sweet-blush"] {
+    --bg-deep: #200e17;
+    --bg-mid: #381a29;
+    --bg-mid-2: #52273d;
+    --pink: #ff85a2;
+    --pink-soft: #fbb1bd;
+    --gold: #ffbe0b;
+    --cream: #fff5f7;
+    --muted-text: #e8c5d1;
+    --card-border: rgba(255, 133, 162, 0.3);
+
     --background: var(--bg-deep);
     --foreground: var(--cream);
-    --card: #2f1a40;
+    --card: rgba(56, 26, 41, 0.75);
     --card-foreground: var(--cream);
-    --popover: #2f1a40;
-    --popover-foreground: var(--cream);
     --primary: var(--pink);
-    --primary-foreground: var(--bg-deep);
+    --primary-foreground: #200e17;
     --secondary: var(--bg-mid-2);
     --secondary-foreground: var(--cream);
     --muted: var(--bg-mid);
     --muted-foreground: var(--muted-text);
     --accent: var(--gold);
-    --accent-foreground: var(--bg-deep);
-    --destructive: oklch(0.704 0.191 22.216);
+    --accent-foreground: #200e17;
     --border: var(--card-border);
-    --input: rgba(255, 255, 255, 0.12);
+    --input: rgba(251, 177, 189, 0.18);
     --ring: var(--pink-soft);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+}
+
+[data-theme="midnight-romance"] {
+    --bg-deep: #0b091a;
+    --bg-mid: #171433;
+    --bg-mid-2: #282152;
+    --pink: #e056fd;
+    --pink-soft: #f39c12;
+    --gold: #f1c40f;
+    --cream: #f5f2ff;
+    --muted-text: #b8b0e6;
+    --card-border: rgba(224, 86, 253, 0.3);
+
+    --background: var(--bg-deep);
+    --foreground: var(--cream);
+    --card: rgba(23, 20, 51, 0.8);
+    --card-foreground: var(--cream);
+    --primary: var(--pink);
+    --primary-foreground: #ffffff;
+    --secondary: var(--bg-mid-2);
+    --secondary-foreground: var(--cream);
+    --muted: var(--bg-mid);
+    --muted-foreground: var(--muted-text);
+    --accent: var(--gold);
+    --accent-foreground: #0b091a;
+    --border: var(--card-border);
+    --input: rgba(224, 86, 253, 0.15);
+    --ring: var(--pink);
+}
+
+[data-theme="champagne-glow"] {
+    --bg-deep: #1c150c;
+    --bg-mid: #2e2314;
+    --bg-mid-2: #45351e;
+    --pink: #ffb703;
+    --pink-soft: #fb8500;
+    --gold: #ffe3a8;
+    --cream: #fffbf2;
+    --muted-text: #dfceb1;
+    --card-border: rgba(255, 183, 3, 0.3);
+
+    --background: var(--bg-deep);
+    --foreground: var(--cream);
+    --card: rgba(46, 35, 20, 0.8);
+    --card-foreground: var(--cream);
+    --primary: var(--pink);
+    --primary-foreground: #1c150c;
+    --secondary: var(--bg-mid-2);
+    --secondary-foreground: var(--cream);
+    --muted: var(--bg-mid);
+    --muted-foreground: var(--muted-text);
+    --accent: var(--gold);
+    --accent-foreground: #1c150c;
+    --border: var(--card-border);
+    --input: rgba(255, 183, 3, 0.15);
+    --ring: var(--pink-soft);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply bg-background text-foreground;
     min-height: 100svh;
     background-image:
-      radial-gradient(circle at 15% -10%, color-mix(in oklab, var(--pink) 22%, transparent) 0%, transparent 45%),
-      radial-gradient(circle at 85% 110%, color-mix(in oklab, var(--gold) 16%, transparent) 0%, transparent 50%),
-      radial-gradient(circle at 50% 0%, var(--bg-mid-2) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      radial-gradient(circle at 20% 0%, color-mix(in oklab, var(--pink) 25%, transparent) 0%, transparent 45%),
+      radial-gradient(circle at 80% 100%, color-mix(in oklab, var(--gold) 20%, transparent) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, var(--bg-mid-2) 0%, var(--bg-mid) 50%, var(--bg-deep) 100%);
     background-attachment: fixed;
-    }
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
-    }
+  }
   html {
     @apply font-body;
-    }
+  }
+}
+
+/* Custom romantic glow & animation utility classes */
+.text-glow {
+    text-shadow: 0 2px 12px color-mix(in oklab, var(--pink) 35%, transparent);
+}
+
+.text-gold-glow {
+    text-shadow: 0 2px 12px color-mix(in oklab, var(--gold) 35%, transparent);
+}
+
+.card-romantic {
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.4), 0 0 20px -5px color-mix(in oklab, var(--pink) 20%, transparent);
+}
+
+
+@keyframes float-slow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+.animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.04); }
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
 }

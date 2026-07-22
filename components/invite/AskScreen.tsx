@@ -124,12 +124,17 @@ export function AskScreen({
   const noPaddingY = Math.max(16 - dodgeCount * 1, 4)
 
   return (
-    <div className="flex flex-col items-center gap-10 text-center">
+    <div className="flex flex-col items-center gap-8 text-center">
+      <div className="inline-flex items-center gap-2 rounded-full border border-[var(--pink)]/30 bg-[var(--pink)]/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[var(--pink)] backdrop-blur-md">
+        <span>✨ Romantic Proposal</span>
+        {dodgeCount > 0 && <span className="opacity-80">• {dodgeCount} dodges</span>}
+      </div>
+
       <div className="space-y-3">
-        <h1 className="font-display text-3xl font-semibold text-balance text-foreground sm:text-4xl">
+        <h1 className="font-display text-3xl font-semibold text-balance text-foreground text-glow sm:text-4xl">
           {recipientName ? `${recipientName}, ${stage.title.charAt(0).toLowerCase()}${stage.title.slice(1)}` : stage.title}
         </h1>
-        <p className="text-balance text-muted-foreground">{stage.subtitle}</p>
+        <p className="text-balance text-muted-foreground text-sm sm:text-base">{stage.subtitle}</p>
       </div>
 
       <div
@@ -139,14 +144,22 @@ export function AskScreen({
         <button
           ref={yesRef}
           type="button"
-          onClick={() => onYes(dodgeCount)}
+          onClick={() => {
+            gsap.to(yesRef.current, {
+              scale: 1.8,
+              opacity: 0.8,
+              duration: 0.3,
+              ease: "back.in(2)",
+              onComplete: () => onYes(dodgeCount),
+            })
+          }}
           className={cn(
             buttonVariants({ variant: "default" }),
-            "font-display h-16 rounded-3xl border-none bg-gradient-to-br from-[var(--pink)] to-[var(--pink-soft)] px-9 text-lg text-[var(--bg-deep)] shadow-[0_10px_30px_-8px_var(--pink)] hover:brightness-105"
+            "font-display h-16 rounded-3xl border-none bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] px-10 text-xl font-bold text-[var(--bg-deep)] shadow-[0_10px_35px_-5px_var(--pink)] hover:brightness-110 animate-pulse-glow"
           )}
           style={{ willChange: "transform" }}
         >
-          Yes!
+          Yes! 💖
         </button>
         <button
           ref={noRef}
@@ -157,7 +170,7 @@ export function AskScreen({
           aria-label="No"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "min-h-[44px] min-w-[44px] touch-none border-card-border bg-transparent text-muted-foreground"
+            "min-h-[44px] min-w-[44px] touch-none border-card-border bg-card/40 text-muted-foreground hover:bg-card/60 backdrop-blur-md"
           )}
           style={{
             fontSize: `${noFontSize}px`,
@@ -170,9 +183,10 @@ export function AskScreen({
             willChange: "transform",
           }}
         >
-          No
+          No 🙈
         </button>
       </div>
     </div>
   )
 }
+

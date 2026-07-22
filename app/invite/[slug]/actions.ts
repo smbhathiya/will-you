@@ -22,5 +22,26 @@ export async function submitResponse(input: z.infer<typeof ResponseSchema>) {
 }
 
 export async function getInviteBySlug(slug: string) {
-  return db.query.invites.findFirst({ where: (invites, { eq }) => eq(invites.slug, slug) })
+  const invite = await db.query.invites.findFirst({
+    where: (invites, { eq }) => eq(invites.slug, slug),
+  })
+  if (!invite) return null
+
+  let existingResponse = null
+  if (invite.status === "answered") {
+    const res = await db.query.responses.findFirst({
+      where: (responses, { eq }) => eq(responses.inviteId, invite.id),
+      orderBy: (responses, { desc }) => [desc(responses.submittedAt)],
+    })
+    if (res) {
+      existingResponse = {
+        date: res.date,
+        time: res.time,
+        foodChoice: res.foodChoice,
+      }
+    }
+  }
+
+  return { invite, existingResponse }
 }
+
