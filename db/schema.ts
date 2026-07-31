@@ -7,6 +7,7 @@ export const invites = pgTable("invites", {
   slug: varchar("slug", { length: 64 }).notNull().unique(),
   recipientName: varchar("recipient_name", { length: 100 }),
   question: text("question").notNull().default("Will you go on a date with me?"),
+  theme: varchar("theme", { length: 32 }).default("velvet-rose"),
   status: inviteStatus("status").notNull().default("pending"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 })

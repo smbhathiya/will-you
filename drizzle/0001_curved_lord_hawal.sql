@@ -1,0 +1,1 @@
+ALTER TABLE "invites" ADD COLUMN "theme" varchar(32) DEFAULT 'velvet-rose';

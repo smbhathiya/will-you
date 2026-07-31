@@ -20,7 +20,7 @@ const outfit = Outfit({
 export const metadata: Metadata = {
 
   title: "Will You... | Interactive Date & Valentine Proposal",
-  description: "Create custom interactive date proposals with 3D floating hearts, evasive No button, date planner, and downloadable keepsake PDF date pass!",
+  description: "Create custom interactive date proposals with 3D floating hearts, an evasive No button, a date planner, and a dreamy souls-merge intro!",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",

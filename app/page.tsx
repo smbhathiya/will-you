@@ -2,13 +2,13 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Heart, Copy, Check, ArrowRight, Utensils, ShieldAlert, Download } from "lucide-react"
+import { Heart, Copy, Check, ArrowRight, Utensils, ShieldAlert, Sparkles } from "lucide-react"
 
-import { Background3DCanvas } from "@/components/3d/Background3DCanvas"
-import { FloatingPetals } from "@/components/animations/FloatingPetals"
+import { CosmicBackground } from "@/components/CosmicBackground"
 import { ThemeSelector } from "@/components/ThemeSelector"
 import { InviteFlow } from "@/components/invite/InviteFlow"
 import { createInviteAction } from "@/app/actions"
+import { getStoredThemeId } from "@/lib/themes"
 
 const DEFAULT_QUESTIONS = [
 
@@ -35,6 +35,7 @@ export default function Home() {
       const res = await createInviteAction({
         recipientName: recipientName.trim(),
         question: finalQuestion,
+        theme: getStoredThemeId(),
       })
       if (res.success && res.slug) {
         const fullUrl = `${window.location.origin}/invite/${res.slug}`
@@ -60,14 +61,14 @@ export default function Home() {
     slug: "demo",
     recipientName: recipientName || "Someone Special",
     question: customQuestion.trim() || question,
+    theme: null,
     status: "pending" as const,
     createdAt: new Date(),
   }
 
   return (
     <main className="relative min-h-svh w-full flex flex-col items-center justify-between p-4 sm:p-8 md:p-12 overflow-x-hidden">
-      <Background3DCanvas />
-      <FloatingPetals />
+      <CosmicBackground />
       <ThemeSelector />
 
       {/* Navigation Header */}
@@ -103,11 +104,11 @@ export default function Home() {
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground max-w-xl">
-            Create a custom interactive date proposal with an evasive &quot;No&quot; button that dodges, 3D floating hearts, date/food planner, and a downloadable PDF date pass!
+            Create a custom interactive date proposal with an evasive &quot;No&quot; button that dodges, 3D floating hearts, and a date/food planner!
           </p>
 
-          {/* Builder Form Card */}
-          <div id="create-builder" className="card-romantic rounded-3xl p-6 sm:p-8 space-y-5">
+          {/* Builder Form */}
+          <div id="create-builder" className="space-y-5">
             <h2 className="font-display text-xl font-semibold text-foreground flex items-center gap-2">
               <Heart className="size-5 text-[var(--pink)] fill-[var(--pink)]" />
               Customize Your Invitation
@@ -210,9 +211,10 @@ export default function Home() {
           <div className="w-full max-w-md">
             <div className="mb-3 text-center">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--pink)] bg-[var(--pink)]/10 px-3 py-1 rounded-full border border-[var(--pink)]/20">
+                Live Preview
               </span>
             </div>
-            <InviteFlow invite={demoInvite} />
+            <InviteFlow invite={demoInvite} embedded />
           </div>
         </div>
       </section>
@@ -230,9 +232,9 @@ export default function Home() {
           description="Once they say Yes, an interactive date picker unlocks where they choose their ideal date, time, and favorite food cuisine."
         />
         <FeatureCard
-          icon={<Download className="size-6 text-[var(--pink-soft)]" />}
-          title="Downloadable Date Ticket"
-          description="Generates an elegant, printable PDF date ticket summary that both of you can save as a keepsake memory."
+          icon={<Sparkles className="size-6 text-[var(--pink-soft)]" />}
+          title="Souls Merge Intro"
+          description="A dreamy interactive moment where they drag two glowing souls together to reveal a heart before the big question."
         />
       </section>
 
@@ -241,7 +243,7 @@ export default function Home() {
         <p className="flex items-center gap-1.5">
           Made with <Heart className="size-3.5 fill-[var(--pink)] text-[var(--pink)]" /> for unforgettable date proposals.
         </p>
-        <p className="font-mono">Theme switchable • 3D R3F Graphics</p>
+        <p className="font-mono">Theme switchable • Cosmic soul-merge intro</p>
       </footer>
     </main>
   )
@@ -258,11 +260,11 @@ function FeatureCard({
   description: string
 }) {
   return (
-    <div className="card-romantic rounded-3xl p-6 flex flex-col gap-3 text-left hover:scale-[1.02] transition-transform">
-      <div className="size-12 rounded-2xl bg-input/40 border border-card-border flex items-center justify-center">
+    <div className="flex flex-col gap-3 text-left">
+      <div className="size-11 rounded-full bg-input/30 border border-card-border/60 flex items-center justify-center">
         {icon}
       </div>
-      <h3 className="font-display text-lg font-semibold text-foreground">{title}</h3>
+      <h3 className="font-display text-lg font-semibold text-foreground text-glow">{title}</h3>
       <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
     </div>
   )

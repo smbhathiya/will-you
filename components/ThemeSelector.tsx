@@ -3,25 +3,10 @@
 import { useEffect, useState } from "react"
 import { Palette } from "lucide-react"
 
-export const ROMANTIC_THEMES = [
-  { id: "velvet-rose", name: "Velvet Rose", primary: "#ff2a6d", accent: "#ffd700", bg: "#1a0814" },
-  { id: "sweet-blush", name: "Sweet Blush", primary: "#ff85a2", accent: "#ffbe0b", bg: "#200e17" },
-  { id: "midnight-romance", name: "Midnight Romance", primary: "#e056fd", accent: "#f1c40f", bg: "#0b091a" },
-  { id: "champagne-glow", name: "Champagne Glow", primary: "#ffb703", accent: "#ffe3a8", bg: "#1c150c" },
-] as const
+import { ROMANTIC_THEMES, THEME_STORAGE_KEY, getStoredThemeId, type RomanticThemeId } from "@/lib/themes"
 
-export type RomanticThemeId = (typeof ROMANTIC_THEMES)[number]["id"]
-
-export function ThemeSelector() {
-  const [currentTheme, setCurrentTheme] = useState<RomanticThemeId>(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("will-you-theme") as RomanticThemeId | null
-      if (saved && ROMANTIC_THEMES.some((t) => t.id === saved)) {
-        return saved
-      }
-    }
-    return "velvet-rose"
-  })
+export function ThemeSelector({ initialThemeId }: { initialThemeId?: RomanticThemeId } = {}) {
+  const [currentTheme, setCurrentTheme] = useState<RomanticThemeId>(() => initialThemeId ?? getStoredThemeId())
 
   const [isOpen, setIsOpen] = useState(false)
 
@@ -32,7 +17,7 @@ export function ThemeSelector() {
 
   function handleSelect(themeId: RomanticThemeId) {
     setCurrentTheme(themeId)
-    localStorage.setItem("will-you-theme", themeId)
+    localStorage.setItem(THEME_STORAGE_KEY, themeId)
     document.documentElement.setAttribute("data-theme", themeId)
     setIsOpen(false)
   }

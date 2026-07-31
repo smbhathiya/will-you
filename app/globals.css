@@ -197,24 +197,6 @@
     text-shadow: 0 2px 12px color-mix(in oklab, var(--gold) 35%, transparent);
 }
 
-.card-romantic {
-    background: var(--card);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--border);
-    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.4), 0 0 20px -5px color-mix(in oklab, var(--pink) 20%, transparent);
-}
-
-
-@keyframes float-slow {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-10px) rotate(3deg); }
-}
-
-.animate-float-slow {
-    animation: float-slow 6s ease-in-out infinite;
-}
-
 @keyframes pulse-glow {
     0%, 100% { opacity: 0.8; transform: scale(1); }
     50% { opacity: 1; transform: scale(1.04); }

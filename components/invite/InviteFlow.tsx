@@ -5,26 +5,27 @@ import gsap from "gsap"
 import { Heart } from "lucide-react"
 
 
+import { FindMeScreen } from "@/components/invite/FindMeScreen"
 import { AskScreen } from "@/components/invite/AskScreen"
 import { DetailsScreen } from "@/components/invite/DetailsScreen"
 import { CelebrateScreen } from "@/components/invite/CelebrateScreen"
 import { ThemeSelector } from "@/components/ThemeSelector"
-import { Background3DCanvas } from "@/components/3d/Background3DCanvas"
-import { FloatingPetals } from "@/components/animations/FloatingPetals"
+import { CosmicBackground } from "@/components/CosmicBackground"
 import { submitResponse } from "@/app/invite/[slug]/actions"
+import { isValidThemeId } from "@/lib/themes"
 import type { Invite, ResponseData } from "@/lib/types"
 
-type Screen = "ask" | "details" | "celebrate"
-
-
-
+type Screen = "findme" | "ask" | "details" | "celebrate"
 
 export function InviteFlow({
   invite,
   initialResponse,
+  embedded = false,
 }: {
   invite: Invite
   initialResponse?: ResponseData | null
+  /** True when rendered inside another page's layout (e.g. the homepage live preview) — skips owning the page-level cosmic background/theme selector, which the host page already provides. */
+  embedded?: boolean
 }) {
   const [response, setResponse] = useState<ResponseData | null>(() => {
     if (initialResponse) return initialResponse
@@ -41,7 +42,15 @@ export function InviteFlow({
     return null
   })
 
-  const [screen, setScreen] = useState<Screen>(() => (response ? "celebrate" : "ask"))
+  const [screen, setScreen] = useState<Screen>(() => {
+    if (response) return "celebrate"
+    if (invite.id === "demo-id") return "ask"
+    if (typeof window !== "undefined") {
+      if (localStorage.getItem(`invite-findme-seen-${invite.id}`)) return "ask"
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "ask"
+    }
+    return "findme"
+  })
   const [dodgeCount, setDodgeCount] = useState(0)
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -55,6 +64,13 @@ export function InviteFlow({
       { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power2.out" }
     )
   }, [screen])
+
+  function handleFindMeContinue() {
+    if (typeof window !== "undefined") {
+      localStorage.setItem(`invite-findme-seen-${invite.id}`, "1")
+    }
+    setScreen("ask")
+  }
 
 
   async function handleSubmit(data: ResponseData) {
@@ -83,27 +99,32 @@ export function InviteFlow({
   }
 
 
+  const themeId = isValidThemeId(invite.theme) ? invite.theme : undefined
+
+  if (screen === "findme") {
+    return (
+      <>
+        {!embedded && <ThemeSelector initialThemeId={themeId} />}
+        <FindMeScreen onContinue={handleFindMeContinue} />
+      </>
+    )
+  }
+
   return (
     <>
-      <Background3DCanvas />
-      <FloatingPetals />
-      <ThemeSelector />
+      {!embedded && (
+        <>
+          <CosmicBackground />
+          <ThemeSelector initialThemeId={themeId} />
+        </>
+      )}
 
-      <div className="relative z-10 w-full max-w-md my-auto">
-        <div className="absolute -top-7 left-1/2 z-20 flex size-14 -translate-x-1/2 items-center justify-center rounded-full bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] shadow-[0_8px_30px_rgba(255,42,109,0.5)] animate-pulse-glow">
-          <Heart className="size-6 fill-[var(--cream)] text-[var(--cream)] animate-bounce" />
+      <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-6 px-4 py-10 my-auto">
+        <div className="flex size-12 items-center justify-center rounded-full bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] shadow-[0_8px_30px_rgba(255,42,109,0.5)] animate-pulse-glow">
+          <Heart className="size-5 fill-[var(--cream)] text-[var(--cream)] animate-bounce" />
         </div>
 
-
-
-        <div
-          ref={screenRef}
-          className="card-romantic w-full rounded-2xl px-6 py-10 shadow-2xl sm:px-10 sm:py-12 relative overflow-hidden"
-        >
-
-          <div className="absolute -top-24 -right-24 size-48 rounded-full bg-[var(--pink)]/15 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 size-48 rounded-full bg-[var(--gold)]/15 blur-3xl pointer-events-none" />
-
+        <div ref={screenRef} className="w-full">
           {screen === "ask" && (
             <AskScreen
               recipientName={invite.recipientName}

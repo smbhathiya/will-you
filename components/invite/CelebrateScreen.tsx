@@ -1,12 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useSyncExternalStore } from "react"
 import dynamic from "next/dynamic"
 import gsap from "gsap"
-import { Download, Heart, Ticket, Calendar, Clock, Utensils, CheckCircle2 } from "lucide-react"
+import { Heart, Ticket, Calendar, Clock, Utensils, CheckCircle2 } from "lucide-react"
 
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
 import { getFoodLabel } from "@/lib/food-options"
 import type { ResponseData } from "@/lib/types"
 
@@ -63,8 +61,6 @@ export function CelebrateScreen({
     getReducedMotionSnapshot,
     getReducedMotionServerSnapshot
   )
-  const [downloading, setDownloading] = useState(false)
-
   useEffect(() => {
     if (!containerRef.current) return
     const items = containerRef.current.querySelectorAll("[data-stagger]")
@@ -75,38 +71,12 @@ export function CelebrateScreen({
     )
   }, [])
 
-  async function handleDownload() {
-    setDownloading(true)
-    try {
-      const [{ pdf }, { DatePDF }] = await Promise.all([
-        import("@react-pdf/renderer"),
-        import("@/components/invite/DatePDF"),
-      ])
-      const blob = await pdf(
-        <DatePDF
-          date={formatDate(response.date)}
-          time={formatTime(response.time)}
-          food={getFoodLabel(response.foodChoice)}
-          recipientName={recipientName ?? undefined}
-        />
-      ).toBlob()
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement("a")
-      a.href = url
-      a.download = "our-date-pass.pdf"
-      a.click()
-      URL.revokeObjectURL(url)
-    } finally {
-      setDownloading(false)
-    }
-  }
-
   return (
     <div ref={containerRef} className="flex flex-col items-center gap-5 text-center">
       {/* 3D Header Scene */}
-      <div className="relative h-36 w-full overflow-hidden rounded-xl border border-card-border shadow-inner">
+      <div className="relative h-36 w-full overflow-hidden">
         {reducedMotion ? (
-          <div className="size-full bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] opacity-60" />
+          <div className="size-full rounded-xl bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] opacity-40" />
         ) : (
           <CelebrationScene />
         )}
@@ -120,7 +90,7 @@ export function CelebrateScreen({
 
       <div data-stagger className="space-y-1">
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground text-glow flex items-center justify-center gap-2">
-          It&apos;s Official! It&apos;s a Date!
+          Ready! I&apos;ll be there at {formatTime(response.time)}
           <Heart className="size-6 fill-[var(--pink)] text-[var(--pink)] animate-bounce" />
         </h1>
         <p className="text-xs sm:text-sm text-muted-foreground">
@@ -156,21 +126,6 @@ export function CelebrateScreen({
           value={getFoodLabel(response.foodChoice)}
         />
       </div>
-
-      {/* Download Action Button */}
-      <button
-        data-stagger
-        type="button"
-        onClick={handleDownload}
-        disabled={downloading}
-        className={cn(
-          buttonVariants({ variant: "default" }),
-          "font-display h-14 w-full gap-2 rounded-xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-60 transition-all flex items-center justify-center"
-        )}
-      >
-        <Download className="size-4" />
-        <span>{downloading ? "Generating PDF Pass..." : "Download Keepsake PDF Pass"}</span>
-      </button>
     </div>
   )
 }
