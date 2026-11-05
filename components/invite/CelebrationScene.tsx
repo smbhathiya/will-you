@@ -13,7 +13,7 @@ const HEART_POSITIONS: Array<[number, number, number]> = [
   [1.6, 0.7, -0.3],
 ]
 
-const HEART_COLORS = ["#ff6f91", "#ff9bb3"]
+const HEART_COLORS = ["#ff4d8d", "#ff9ec7", "#ffcba4"]
 
 function useHeartGeometry() {
   return useMemo(() => {
@@ -46,7 +46,13 @@ function FloatingHeart({
   return (
     <Float speed={1.5} rotationIntensity={0.6} floatIntensity={1.2}>
       <mesh geometry={geometry} position={position}>
-        <meshStandardMaterial color={color} roughness={0.4} metalness={0.1} />
+        <meshStandardMaterial
+          color={color}
+          emissive={color}
+          emissiveIntensity={0.45}
+          roughness={0.25}
+          metalness={0.15}
+        />
       </mesh>
     </Float>
   )
@@ -58,8 +64,9 @@ export default function CelebrationScene() {
 
   return (
     <Canvas camera={{ position: [0, 0, 6], fov: 45 }} dpr={[1, 1.5]}>
-      <ambientLight intensity={0.8} />
-      <pointLight position={[5, 5, 5]} intensity={40} color="#ff9bb3" />
+      <ambientLight intensity={1.2} />
+      <pointLight position={[5, 5, 5]} intensity={60} color="#ffffff" />
+      <pointLight position={[-5, -2, 4]} intensity={30} color="#ffcba4" />
       {HEART_POSITIONS.slice(0, heartCount).map((position, index) => (
         <FloatingHeart
           key={index}

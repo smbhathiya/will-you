@@ -188,3 +188,25 @@
 @media (prefers-reduced-motion: reduce) {
     .romance-orb { animation: none; }
 }
+
+/* ---------- Intro ("Find Me") ---------- */
+@keyframes intro-rise {
+    from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.intro-rise {
+    /* "backwards" (not "both") so the JS opacity fade-out still works afterwards */
+    animation: intro-rise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes intro-nudge {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(5px) rotate(-12deg); }
+}
+.intro-nudge {
+    animation: intro-nudge 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-rise, .intro-nudge { animation: none; }
+}

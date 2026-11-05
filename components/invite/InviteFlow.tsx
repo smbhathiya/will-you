@@ -1,6 +1,12 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import gsap from "gsap"
 import { Heart } from "lucide-react"
 
@@ -11,7 +17,6 @@ import { CelebrateScreen } from "@/components/invite/CelebrateScreen"
 import { RomanticBackground } from "@/components/RomanticBackground"
 import { submitResponse } from "@/app/actions"
 import { INVITE, INVITE_STORAGE_ID } from "@/lib/invite-config"
-import { downloadKeepsake } from "@/lib/keepsake"
 import type { ResponseData } from "@/lib/types"
 
 type Screen = "findme" | "ask" | "details" | "celebrate"
@@ -49,23 +54,17 @@ export function InviteFlow() {
     return null
   })
 
-  const [screen, setScreen] = useState<Screen>(() => {
-    if (response) return "celebrate"
-    if (typeof window !== "undefined") {
-      if (localStorage.getItem(`invite-findme-seen-${INVITE_STORAGE_ID}`))
-        return "ask"
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-        return "ask"
-    }
-    return "findme"
-  })
+  // The "Find Me" intro always plays on page load
+  const [screen, setScreen] = useState<Screen>("findme")
   const [dodgeCount, setDodgeCount] = useState(0)
+  const [justSubmitted, setJustSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const screenRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!screenRef.current) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     gsap.fromTo(
       screenRef.current,
       { opacity: 0, scale: 0.95, y: 16 },
@@ -73,12 +72,11 @@ export function InviteFlow() {
     )
   }, [screen, hydrated])
 
-  function handleFindMeContinue() {
-    if (typeof window !== "undefined") {
-      localStorage.setItem(`invite-findme-seen-${INVITE_STORAGE_ID}`, "1")
-    }
-    setScreen("ask")
-  }
+  // Stable identity so the intro's canvas effect isn't restarted by re-renders
+  const handleFindMeContinue = useCallback(() => {
+    // Returning visitors who already answered go straight to their ticket
+    setScreen(response ? "celebrate" : "ask")
+  }, [response])
 
   async function handleSubmit(data: ResponseData) {
     setSubmitting(true)
@@ -98,10 +96,7 @@ export function InviteFlow() {
       }
       setResponse(data)
       setScreen("celebrate")
-      // Auto-save a keepsake image; the celebrate screen also has a button for re-downloading
-      downloadKeepsake(data, INVITE.recipientName).catch((err) =>
-        console.error("Keepsake download failed", err)
-      )
+      setJustSubmitted(true)
     } catch {
       setErrorMessage(
         "Something went wrong saving your answer. Please try again."
@@ -153,6 +148,7 @@ export function InviteFlow() {
               <CelebrateScreen
                 response={response}
                 recipientName={INVITE.recipientName}
+                justSubmitted={justSubmitted}
               />
             )}
           </div>
