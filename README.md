@@ -14,7 +14,7 @@
   - **Time Slot Selector**: Dropdown selection with 30-minute intervals from 08:00 AM to 11:30 PM (no manual typing required).
   - **Food & Cuisine Grid**: Choice of Burger, Pizza, Sushi, Pasta, Ice Cream, or Surprise Me.
 - 🎟️ **Keepsake PDF Date Ticket**: Generates a printable A6 VIP Date Reservation Pass using `@react-pdf/renderer` for saving as a memory.
-- 💾 **Saved Responses**: Each answer (date, time, food, dodge count) is saved to PostgreSQL via Drizzle ORM; `localStorage` remembers it so a returning visitor goes straight to the celebration pass.
+- 💾 **Saved Responses**: Each answer (date, time, place, dodge count) is saved to PostgreSQL via Drizzle ORM. Nothing is stored in the browser, so every visit starts fresh with the intro.
 - ✏️ **Hardcoded Invite**: The recipient name lives in `lib/invite-config.ts`. Edit them there; there's no sign-up or invite builder.
 - 📱 **Fully Responsive & Accessible**: Supports touch gestures, `prefers-reduced-motion` fallbacks, and vector icons from `lucide-react`.
 

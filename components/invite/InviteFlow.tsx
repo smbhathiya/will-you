@@ -1,12 +1,6 @@
 "use client"
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { Heart } from "lucide-react"
 
@@ -16,43 +10,23 @@ import { DetailsScreen } from "@/components/invite/DetailsScreen"
 import { CelebrateScreen } from "@/components/invite/CelebrateScreen"
 import { RomanticBackground } from "@/components/RomanticBackground"
 import { submitResponse } from "@/app/actions"
-import { INVITE, INVITE_STORAGE_ID } from "@/lib/invite-config"
+import { INVITE } from "@/lib/invite-config"
 import type { ResponseData } from "@/lib/types"
 
 type Screen = "findme" | "ask" | "details" | "celebrate"
 
-const noopSubscribe = () => () => {}
-
-/**
- * The starting screen depends on localStorage (already answered? intro seen?), which the
- * server can't read. Render nothing on the server and during hydration, then the real
- * screen right after, so server and client HTML always match.
- */
-function useHydrated() {
-  return useSyncExternalStore(
-    noopSubscribe,
-    () => true,
-    () => false
-  )
-}
-
 export function InviteFlow() {
-  const hydrated = useHydrated()
-  const [response, setResponse] = useState<ResponseData | null>(() => {
-    if (typeof window !== "undefined") {
-      const localData = localStorage.getItem(
-        `invite-response-${INVITE_STORAGE_ID}`
-      )
-      if (localData) {
-        try {
-          return JSON.parse(localData)
-        } catch {
-          return null
-        }
-      }
+  // Nothing is kept in the browser: every page load starts fresh with the intro.
+  // Answers are saved to the database only.
+  const [response, setResponse] = useState<ResponseData | null>(null)
+
+  // Clear data left in localStorage by older versions, which used to make
+  // the page jump straight to the ticket and skip the intro.
+  useEffect(() => {
+    for (const key of ["invite-response-main", "invite-findme-seen-main"]) {
+      localStorage.removeItem(key)
     }
-    return null
-  })
+  }, [])
 
   // The "Find Me" intro always plays on page load
   const [screen, setScreen] = useState<Screen>("findme")
@@ -70,13 +44,10 @@ export function InviteFlow() {
       { opacity: 0, scale: 0.95, y: 16 },
       { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power2.out" }
     )
-  }, [screen, hydrated])
+  }, [screen])
 
   // Stable identity so the intro's canvas effect isn't restarted by re-renders
-  const handleFindMeContinue = useCallback(() => {
-    // Returning visitors who already answered go straight to their ticket
-    setScreen(response ? "celebrate" : "ask")
-  }, [response])
+  const handleFindMeContinue = useCallback(() => setScreen("ask"), [])
 
   async function handleSubmit(data: ResponseData) {
     setSubmitting(true)
@@ -88,12 +59,6 @@ export function InviteFlow() {
         foodChoice: data.foodChoice,
         dodgeCount: String(dodgeCount),
       })
-      if (typeof window !== "undefined") {
-        localStorage.setItem(
-          `invite-response-${INVITE_STORAGE_ID}`,
-          JSON.stringify(data)
-        )
-      }
       setResponse(data)
       setScreen("celebrate")
       setJustSubmitted(true)
@@ -105,8 +70,6 @@ export function InviteFlow() {
       setSubmitting(false)
     }
   }
-
-  if (!hydrated) return null
 
   if (screen === "findme") {
     return <FindMeScreen onContinue={handleFindMeContinue} />
