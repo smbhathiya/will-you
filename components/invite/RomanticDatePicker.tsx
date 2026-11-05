@@ -60,28 +60,29 @@ export function RomanticDatePicker({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full h-13 rounded-2xl border border-border bg-input/40 px-4 text-sm font-medium text-foreground flex items-center justify-between outline-none focus:border-[var(--pink)] focus:ring-2 focus:ring-[var(--pink)]/30 transition-all hover:bg-input/60"
+        aria-expanded={isOpen}
+        className="glass-soft flex h-13 w-full items-center justify-between rounded-2xl px-4 text-sm font-medium text-foreground outline-none transition-all hover:bg-white/10 focus-visible:border-[var(--pink-soft)] focus-visible:ring-2 focus-visible:ring-[var(--pink)]/30"
       >
         <div className="flex items-center gap-2.5">
-          <CalendarIcon className="size-4.5 text-[var(--pink)]" />
+          <CalendarIcon className="size-4.5 text-[var(--pink-soft)]" />
           <span className={selectedDate ? "text-foreground font-semibold" : "text-muted-foreground"}>
             {formatSelectedDisplay(selectedDate)}
           </span>
         </div>
-        <span className="text-xs text-[var(--pink)] font-semibold">
+        <span className="text-xs font-semibold text-[var(--pink-soft)]">
           {isOpen ? "Close" : "Change"}
         </span>
       </button>
 
       {/* Calendar Grid Popover */}
       {isOpen && (
-        <div className="mt-2 w-full rounded-3xl border border-card-border bg-card/95 p-4 shadow-2xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200 z-30">
+        <div className="glass-strong z-30 mt-2 w-full rounded-3xl p-4 animate-in fade-in zoom-in-95 duration-200">
           {/* Header Month Navigation */}
           <div className="flex items-center justify-between mb-3 px-1">
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="size-8 rounded-full border border-card-border bg-input/40 flex items-center justify-center text-foreground hover:bg-input/70 transition-all"
+              className="glass-soft flex size-8 items-center justify-center rounded-full text-foreground transition-all hover:bg-white/15"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -91,7 +92,7 @@ export function RomanticDatePicker({
             <button
               type="button"
               onClick={handleNextMonth}
-              className="size-8 rounded-full border border-card-border bg-input/40 flex items-center justify-center text-foreground hover:bg-input/70 transition-all"
+              className="glass-soft flex size-8 items-center justify-center rounded-full text-foreground transition-all hover:bg-white/15"
             >
               <ChevronRight className="size-4" />
             </button>
@@ -137,10 +138,10 @@ export function RomanticDatePicker({
                     isPast
                       ? "opacity-25 cursor-not-allowed text-muted-foreground"
                       : isSelected
-                        ? "bg-[var(--pink)] text-[var(--bg-deep)] font-bold shadow-[0_0_15px_var(--pink)] scale-105 z-10"
+                        ? "z-10 scale-105 bg-gradient-to-br from-[var(--pink)] to-[var(--pink-soft)] font-bold text-white shadow-[0_0_18px_-2px_var(--pink)]"
                         : isToday
                           ? "border border-[var(--gold)] text-[var(--gold)] font-bold hover:bg-[var(--gold)]/20"
-                          : "text-foreground hover:bg-input/50"
+                          : "text-foreground hover:bg-white/10"
                   }`}
                 >
                   {dayNum}

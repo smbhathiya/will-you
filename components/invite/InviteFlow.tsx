@@ -4,13 +4,11 @@ import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { Heart } from "lucide-react"
 
-
 import { FindMeScreen } from "@/components/invite/FindMeScreen"
 import { AskScreen } from "@/components/invite/AskScreen"
 import { DetailsScreen } from "@/components/invite/DetailsScreen"
 import { CelebrateScreen } from "@/components/invite/CelebrateScreen"
-import { ThemeSelector } from "@/components/ThemeSelector"
-import { CosmicBackground } from "@/components/CosmicBackground"
+import { RomanticBackground } from "@/components/RomanticBackground"
 import { submitResponse } from "@/app/actions"
 import { INVITE, INVITE_STORAGE_ID } from "@/lib/invite-config"
 import type { ResponseData } from "@/lib/types"
@@ -20,7 +18,9 @@ type Screen = "findme" | "ask" | "details" | "celebrate"
 export function InviteFlow() {
   const [response, setResponse] = useState<ResponseData | null>(() => {
     if (typeof window !== "undefined") {
-      const localData = localStorage.getItem(`invite-response-${INVITE_STORAGE_ID}`)
+      const localData = localStorage.getItem(
+        `invite-response-${INVITE_STORAGE_ID}`
+      )
       if (localData) {
         try {
           return JSON.parse(localData)
@@ -35,8 +35,10 @@ export function InviteFlow() {
   const [screen, setScreen] = useState<Screen>(() => {
     if (response) return "celebrate"
     if (typeof window !== "undefined") {
-      if (localStorage.getItem(`invite-findme-seen-${INVITE_STORAGE_ID}`)) return "ask"
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "ask"
+      if (localStorage.getItem(`invite-findme-seen-${INVITE_STORAGE_ID}`))
+        return "ask"
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        return "ask"
     }
     return "findme"
   })
@@ -61,7 +63,6 @@ export function InviteFlow() {
     setScreen("ask")
   }
 
-
   async function handleSubmit(data: ResponseData) {
     setSubmitting(true)
     setErrorMessage(null)
@@ -73,56 +74,73 @@ export function InviteFlow() {
         dodgeCount: String(dodgeCount),
       })
       if (typeof window !== "undefined") {
-        localStorage.setItem(`invite-response-${INVITE_STORAGE_ID}`, JSON.stringify(data))
+        localStorage.setItem(
+          `invite-response-${INVITE_STORAGE_ID}`,
+          JSON.stringify(data)
+        )
       }
       setResponse(data)
       setScreen("celebrate")
     } catch {
-      setErrorMessage("Something went wrong saving your answer. Please try again.")
+      setErrorMessage(
+        "Something went wrong saving your answer. Please try again."
+      )
     } finally {
       setSubmitting(false)
     }
   }
 
-
   if (screen === "findme") {
-    return (
-      <>
-        <ThemeSelector initialThemeId={INVITE.theme} />
-        <FindMeScreen onContinue={handleFindMeContinue} />
-      </>
-    )
+    return <FindMeScreen onContinue={handleFindMeContinue} />
   }
 
   return (
     <>
-      <CosmicBackground />
-      <ThemeSelector initialThemeId={INVITE.theme} />
+      <RomanticBackground />
 
-      <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-6 px-4 py-10 my-auto">
-        <div className="flex size-12 items-center justify-center rounded-full bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] shadow-[0_8px_30px_rgba(255,42,109,0.5)] animate-pulse-glow">
-          <Heart className="size-5 fill-[var(--cream)] text-[var(--cream)] animate-bounce" />
+      <main className="relative z-10 my-auto w-full max-w-md pt-8 pb-6">
+        {/* Frosted glass card */}
+        <div className="relative rounded-[36px] px-5 pt-12 pb-8 glass sm:px-8 sm:pb-10">
+          {/* Glossy top-edge highlight */}
+          <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+
+          {/* Floating heart badge */}
+          <div className="animate-pulse-glow absolute -top-8 left-1/2 flex size-16 -translate-x-1/2 items-center justify-center rounded-full border border-white/30 bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] shadow-[0_10px_35px_-5px_var(--pink),inset_0_2px_0_rgba(255,255,255,0.5)]">
+            <Heart className="size-7 fill-white text-white drop-shadow" />
+          </div>
+
+          <div ref={screenRef} className="w-full">
+            {screen === "ask" && (
+              <AskScreen
+                recipientName={INVITE.recipientName}
+                onYes={(count) => {
+                  setDodgeCount(count)
+                  setScreen("details")
+                }}
+              />
+            )}
+            {screen === "details" && (
+              <DetailsScreen
+                onSubmit={handleSubmit}
+                submitting={submitting}
+                errorMessage={errorMessage}
+              />
+            )}
+            {screen === "celebrate" && response && (
+              <CelebrateScreen
+                response={response}
+                recipientName={INVITE.recipientName}
+              />
+            )}
+          </div>
         </div>
 
-        <div ref={screenRef} className="w-full">
-          {screen === "ask" && (
-            <AskScreen
-              recipientName={INVITE.recipientName}
-              onYes={(count) => {
-                setDodgeCount(count)
-                setScreen("details")
-              }}
-            />
-          )}
-          {screen === "details" && (
-            <DetailsScreen onSubmit={handleSubmit} submitting={submitting} errorMessage={errorMessage} />
-          )}
-          {screen === "celebrate" && response && (
-            <CelebrateScreen response={response} recipientName={INVITE.recipientName} />
-          )}
-        </div>
-      </div>
+        <p className="mt-5 flex items-center justify-center gap-1.5 text-[11px] tracking-[0.25em] text-[var(--muted-text)]/70 uppercase">
+          made with{" "}
+          <Heart className="size-3 fill-[var(--pink)] text-[var(--pink)]" />{" "}
+          just for you
+        </p>
+      </main>
     </>
   )
 }
-

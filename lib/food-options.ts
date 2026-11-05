@@ -1,11 +1,10 @@
-import { Pizza, Fish, Utensils, IceCream, Gift, Beef } from "lucide-react"
+import { Pizza, Coffee, Store, Gift } from "lucide-react"
 
 export const FOOD_OPTIONS = [
-  { value: "burger", label: "Burger", icon: Beef },
-  { value: "pizza", label: "Pizza", icon: Pizza },
-  { value: "sushi", label: "Sushi", icon: Fish },
-  { value: "pasta", label: "Pasta", icon: Utensils },
-  { value: "ice-cream", label: "Ice cream", icon: IceCream },
+  { value: "pizza-hut", label: "Pizza Hut", icon: Pizza },
+  { value: "dominos", label: "Domino's", icon: Pizza },
+  { value: "barista", label: "Barista", icon: Coffee },
+  { value: "small-cafe", label: "Small Cafe", icon: Store },
   { value: "surprise", label: "Surprise me", icon: Gift },
 ] as const
 

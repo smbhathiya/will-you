@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react"
 import gsap from "gsap"
-import { Heart, XCircle } from "lucide-react"
+import { Heart, Sparkles, XCircle } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -126,14 +126,14 @@ export function AskScreen({
   const noPaddingY = Math.max(16 - dodgeCount * 1, 4)
 
   return (
-    <div className="flex flex-col items-center gap-8 text-center">
-      <div className="inline-flex items-center gap-2 rounded-full border border-[var(--pink)]/30 bg-[var(--pink)]/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[var(--pink)] backdrop-blur-md">
-        <span>Romantic Proposal</span>
+    <div className="flex flex-col items-center gap-6 text-center">
+      <div className="glass-soft inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-[var(--pink-soft)] uppercase">
+        <Sparkles className="size-3.5" />
+        <span>A little question</span>
       </div>
 
-
       <div className="space-y-3">
-        <h1 className="font-display text-3xl font-semibold text-balance text-foreground text-glow sm:text-4xl">
+        <h1 className="font-display text-3xl leading-tight font-semibold text-balance text-foreground text-glow sm:text-4xl">
           {recipientName ? `${recipientName}, ${stage.title.charAt(0).toLowerCase()}${stage.title.slice(1)}` : stage.title}
         </h1>
         <p className="text-balance text-muted-foreground text-sm sm:text-base">{stage.subtitle}</p>
@@ -141,7 +141,7 @@ export function AskScreen({
 
       <div
         ref={areaRef}
-        className="relative flex min-h-64 w-full max-w-sm items-center justify-center gap-5 sm:min-h-72"
+        className="relative flex min-h-60 w-full items-center justify-center gap-5 sm:min-h-64"
       >
         <button
           ref={yesRef}
@@ -157,9 +157,8 @@ export function AskScreen({
           }}
           className={cn(
             buttonVariants({ variant: "default" }),
-            "font-display h-15 rounded-xl border-none bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] px-10 text-lg font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_-5px_var(--pink)] hover:brightness-110 animate-pulse-glow flex items-center gap-2"
+            "btn-romance font-display flex h-15 items-center gap-2 rounded-full border-none px-11 text-lg font-bold"
           )}
-
           style={{ willChange: "transform" }}
         >
           <span>Yes</span>
@@ -174,7 +173,7 @@ export function AskScreen({
           aria-label="No"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "min-h-[44px] min-w-[44px] touch-none border-card-border bg-card/40 text-muted-foreground hover:bg-card/60 backdrop-blur-md flex items-center gap-1.5"
+            "glass-soft flex min-h-[44px] min-w-[44px] touch-none items-center gap-1.5 rounded-full text-[var(--muted-text)] hover:bg-white/10"
           )}
           style={{
             fontSize: `${noFontSize}px`,

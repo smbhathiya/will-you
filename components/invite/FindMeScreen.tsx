@@ -4,8 +4,7 @@ import { useEffect, useRef } from "react"
 import { Heart } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-import { readThemeRGB } from "@/lib/themes"
+import { cn, readCssRGB } from "@/lib/utils"
 
 interface Soul {
   x: number
@@ -54,8 +53,8 @@ export function FindMeScreen({ onContinue }: { onContinue: () => void }) {
     let heartProgress = 0
     let heartScale = 0
 
-    const pinkRGB = readThemeRGB("--pink", [255, 42, 109])
-    const goldRGB = readThemeRGB("--gold", [255, 215, 0])
+    const pinkRGB = readCssRGB("--pink", [255, 42, 109])
+    const goldRGB = readCssRGB("--gold", [255, 215, 0])
 
     const soulA: Soul = {
       x: 0, y: 0, tx: 0, ty: 0, radius: 20, isDragging: false, pointerId: null,
@@ -318,7 +317,7 @@ export function FindMeScreen({ onContinue }: { onContinue: () => void }) {
 
     function render(now: number) {
       rafId = requestAnimationFrame(render)
-      gfx.fillStyle = "rgba(0,0,15,.15)"
+      gfx.fillStyle = "rgba(20,8,26,.15)"
       gfx.fillRect(0, 0, W, H)
       drawStars(now)
       heartScale = computeHeartScale(now)
@@ -419,7 +418,7 @@ export function FindMeScreen({ onContinue }: { onContinue: () => void }) {
       canvas!.width = W * dpr; canvas!.height = H * dpr
       canvas!.style.width = W + "px"; canvas!.style.height = H + "px"
       gfx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      gfx.fillStyle = "#00000f"; gfx.fillRect(0, 0, W, H)
+      gfx.fillStyle = "#14081a"; gfx.fillRect(0, 0, W, H)
       buildHeartPts(); initStars()
       if (!merged) { placeSouls(); initParticles() }
     }
@@ -491,7 +490,7 @@ export function FindMeScreen({ onContinue }: { onContinue: () => void }) {
   }, [onContinue])
 
   return (
-    <div className="fixed inset-0 z-30 overflow-hidden bg-[#00000f] touch-none">
+    <div className="fixed inset-0 z-30 overflow-hidden bg-[#14081a] touch-none">
       <canvas ref={canvasRef} className="absolute inset-0" />
 
       <div className="pointer-events-none fixed inset-x-0 top-0 z-10 flex justify-center px-20 pt-[clamp(64px,9vh,88px)] sm:px-24">
@@ -531,7 +530,7 @@ export function FindMeScreen({ onContinue }: { onContinue: () => void }) {
           type="button"
           className={cn(
             buttonVariants({ variant: "default" }),
-            "continue-btn font-display pointer-events-none mt-4 h-14 gap-2 rounded-xl border-none bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] px-8 text-base font-bold text-[var(--bg-deep)] opacity-0 shadow-[0_10px_30px_-5px_var(--pink)] transition-opacity duration-1000 hover:brightness-110"
+            "continue-btn btn-romance font-display pointer-events-none mt-4 h-14 gap-2 rounded-full border-none px-9 text-base font-bold opacity-0 transition-opacity duration-1000"
           )}
         >
           <span>Continue</span>
@@ -542,7 +541,7 @@ export function FindMeScreen({ onContinue }: { onContinue: () => void }) {
       <button
         type="button"
         onClick={onContinue}
-        className="fixed left-4 top-4 z-40 rounded-full border border-[var(--card-border)] bg-[var(--card)]/70 px-3.5 py-1.5 text-xs font-medium text-[var(--muted-text)] backdrop-blur-md transition-colors hover:text-[var(--cream)]"
+        className="glass fixed right-4 top-4 z-40 rounded-full px-4 py-1.5 text-xs font-medium text-[var(--muted-text)] transition-colors hover:text-[var(--cream)]"
       >
         Skip →
       </button>

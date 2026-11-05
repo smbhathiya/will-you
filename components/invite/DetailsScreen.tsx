@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Heart } from "lucide-react"
+import { Heart, PartyPopper } from "lucide-react"
 
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -36,44 +36,54 @@ export function DetailsScreen({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex w-full max-w-sm flex-col items-center gap-6 text-center"
+      className="flex w-full flex-col items-center gap-6 text-center"
     >
-      <div className="space-y-1.5">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gold)]/30 bg-[var(--gold)]/10 px-3 py-0.5 text-xs font-semibold text-[var(--gold)]">
-          <span>She Said Yes!</span>
+      <div className="flex flex-col items-center gap-2.5">
+        <div className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-[var(--gold)] uppercase glass-soft">
+          <PartyPopper className="size-3.5" />
+          <span>You said yes!</span>
         </div>
 
-        <h1 className="font-display text-xl font-semibold text-foreground text-glow sm:text-2xl">
+        <h1 className="text-glow font-display text-2xl font-semibold text-foreground sm:text-[1.7rem]">
           Perfect! Let&apos;s lock in our date.
         </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground">
-          Pick a date, time slot, and delicious food choice!
+        <p className="text-sm text-muted-foreground">
+          Pick a date, time slot, and where we should go!
         </p>
       </div>
 
-      <div className="flex w-full flex-col gap-4">
+      <div className="flex w-full flex-col gap-5">
         {/* Custom Romantic Date Picker */}
         <div className="flex flex-col gap-1.5 text-left">
-          <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+          <Label className="pl-1 text-[11px] font-semibold tracking-[0.18em] text-[var(--muted-text)]/80 uppercase">
             Select Date
           </Label>
-          <RomanticDatePicker selectedDate={date} onSelectDate={(d) => setDate(d)} />
+          <RomanticDatePicker
+            selectedDate={date}
+            onSelectDate={(d) => setDate(d)}
+          />
         </div>
 
         {/* Custom Time Slot Dropdown */}
         <div className="flex flex-col gap-1.5 text-left">
-          <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+          <Label className="pl-1 text-[11px] font-semibold tracking-[0.18em] text-[var(--muted-text)]/80 uppercase">
             Select Time
           </Label>
-          <TimeSelectDropdown selectedTime={time} onSelectTime={(t) => setTime(t)} />
+          <TimeSelectDropdown
+            selectedTime={time}
+            onSelectTime={(t) => setTime(t)}
+          />
         </div>
 
         {/* Food Choice Grid */}
         <div className="flex flex-col gap-2 text-left">
-          <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-            Food & Cuisine
+          <Label className="pl-1 text-[11px] font-semibold tracking-[0.18em] text-[var(--muted-text)]/80 uppercase">
+            Restaurant
           </Label>
-          <RadioGroup value={foodChoice} onValueChange={(value) => setFoodChoice(String(value))}>
+          <RadioGroup
+            value={foodChoice}
+            onValueChange={(value) => setFoodChoice(String(value))}
+          >
             <div className="grid grid-cols-2 gap-2.5 min-[400px]:grid-cols-3">
               {FOOD_OPTIONS.map((option) => {
                 const IconComponent = option.icon
@@ -81,7 +91,7 @@ export function DetailsScreen({
                   <label
                     key={option.value}
                     htmlFor={`food-${option.value}`}
-                    className="has-data-checked:border-[var(--pink)] has-data-checked:bg-[var(--pink)]/20 has-data-checked:ring-2 has-data-checked:ring-[var(--pink)]/50 relative flex min-h-[72px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-border bg-input/30 px-2 py-3 text-center transition-all hover:scale-105 hover:bg-input/50 cursor-pointer"
+                    className="group relative flex min-h-[84px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl px-2 py-3 text-center glass-soft transition-all hover:-translate-y-0.5 hover:bg-white/10 has-data-checked:border-[var(--pink-soft)] has-data-checked:bg-gradient-to-br has-data-checked:from-[var(--pink)]/35 has-data-checked:to-[var(--gold)]/15 has-data-checked:shadow-[0_8px_24px_-8px_var(--pink),inset_0_1px_0_rgba(255,255,255,0.3)]"
                   >
                     <RadioGroupItem
                       id={`food-${option.value}`}
@@ -89,8 +99,12 @@ export function DetailsScreen({
                       className="absolute inset-0 z-0 size-full rounded-2xl border-none bg-transparent after:inset-0 data-checked:bg-transparent"
                     />
                     <span className="pointer-events-none relative z-10 flex flex-col items-center gap-1.5">
-                      <IconComponent className="size-6 text-[var(--pink)]" />
-                      <span className="text-xs font-medium text-foreground">{option.label}</span>
+                      <span className="flex size-9 items-center justify-center rounded-full bg-white/10 transition-colors group-has-data-checked:bg-white/25">
+                        <IconComponent className="size-5 text-[var(--pink-soft)] group-has-data-checked:text-white" />
+                      </span>
+                      <span className="text-xs font-semibold text-foreground">
+                        {option.label}
+                      </span>
                     </span>
                   </label>
                 )
@@ -100,23 +114,23 @@ export function DetailsScreen({
         </div>
       </div>
 
-      {errorMessage && <p className="text-xs font-medium text-destructive">{errorMessage}</p>}
+      {errorMessage && (
+        <p className="w-full rounded-xl px-3 py-2 text-xs font-medium text-red-200 glass-soft">
+          {errorMessage}
+        </p>
+      )}
 
       <button
         type="submit"
         disabled={!isComplete || submitting}
         className={cn(
           buttonVariants({ variant: "default" }),
-          "font-display h-15 w-full rounded-2xl border-none bg-gradient-to-r from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] text-base font-bold text-[var(--bg-deep)] shadow-[0_10px_30px_rgba(255,42,109,0.4)] hover:brightness-110 disabled:opacity-40 disabled:shadow-none transition-all flex items-center justify-center gap-2"
+          "flex h-15 w-full items-center justify-center gap-2 rounded-full border-none btn-romance font-display text-base font-bold disabled:opacity-40 disabled:shadow-none"
         )}
       >
         <span>{submitting ? "Locking in details..." : "Confirm Our Date"}</span>
         <Heart className="size-4.5 fill-[var(--bg-deep)] text-[var(--bg-deep)]" />
       </button>
-
     </form>
   )
 }
-
-
-

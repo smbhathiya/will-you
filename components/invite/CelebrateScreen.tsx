@@ -3,14 +3,24 @@
 import { useEffect, useRef, useSyncExternalStore } from "react"
 import dynamic from "next/dynamic"
 import gsap from "gsap"
-import { Heart, Ticket, Calendar, Clock, Utensils, CheckCircle2 } from "lucide-react"
+import {
+  Heart,
+  Ticket,
+  Calendar,
+  Clock,
+  Utensils,
+  CheckCircle2,
+} from "lucide-react"
 
 import { getFoodLabel } from "@/lib/food-options"
 import type { ResponseData } from "@/lib/types"
 
-const CelebrationScene = dynamic(() => import("@/components/invite/CelebrationScene"), {
-  ssr: false,
-})
+const CelebrationScene = dynamic(
+  () => import("@/components/invite/CelebrationScene"),
+  {
+    ssr: false,
+  }
+)
 
 function formatDate(dateStr: string) {
   if (!dateStr) return "Upcoming Date"
@@ -31,7 +41,10 @@ function formatTime(timeStr: string) {
   if (isNaN(hours)) return timeStr
   const date = new Date()
   date.setHours(hours, minutes || 0, 0, 0)
-  return date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
+  return date.toLocaleTimeString(undefined, {
+    hour: "numeric",
+    minute: "2-digit",
+  })
 }
 
 function subscribeToReducedMotion(callback: () => void) {
@@ -72,9 +85,12 @@ export function CelebrateScreen({
   }, [])
 
   return (
-    <div ref={containerRef} className="flex flex-col items-center gap-5 text-center">
+    <div
+      ref={containerRef}
+      className="flex flex-col items-center gap-5 text-center"
+    >
       {/* 3D Header Scene */}
-      <div className="relative h-36 w-full overflow-hidden">
+      <div className="relative -mt-4 h-36 w-full overflow-hidden">
         {reducedMotion ? (
           <div className="size-full rounded-xl bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] opacity-40" />
         ) : (
@@ -83,55 +99,65 @@ export function CelebrateScreen({
       </div>
 
       {/* Confirmation Badge & Headline */}
-      <div data-stagger className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pink)]/30 bg-[var(--pink)]/15 px-3.5 py-1 text-xs font-semibold text-[var(--pink)] backdrop-blur-md">
-        <CheckCircle2 className="size-3.5 text-[var(--pink)]" />
+      <div
+        data-stagger
+        className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-[var(--pink-soft)] uppercase glass-soft"
+      >
+        <CheckCircle2 className="size-3.5" />
         <span>Date Confirmed</span>
       </div>
 
-      <div data-stagger className="space-y-1">
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground text-glow flex items-center justify-center gap-2">
+      <div data-stagger className="space-y-1.5">
+        <h1 className="text-glow flex items-center justify-center gap-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
           Ready! I&apos;ll be there at {formatTime(response.time)}
-          <Heart className="size-6 fill-[var(--pink)] text-[var(--pink)] animate-bounce" />
+          <Heart className="size-6 animate-bounce fill-[var(--pink)] text-[var(--pink)]" />
         </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground">
-          {recipientName ? `Can't wait for our special date, ${recipientName}!` : "Can't wait for our special date!"}
+        <p className="text-sm text-muted-foreground">
+          {recipientName
+            ? `Can't wait for our special date, ${recipientName}!`
+            : "Can't wait for our special date!"}
         </p>
       </div>
 
       {/* Styled Ticket Card */}
       <div
         data-stagger
-        className="w-full space-y-3.5 rounded-xl border border-[var(--pink)]/30 bg-input/40 p-5 text-left backdrop-blur-md relative overflow-hidden"
+        className="relative w-full overflow-hidden rounded-3xl text-left glass-soft"
       >
-        <div className="border-b border-card-border pb-2 text-xs font-semibold text-[var(--gold)] uppercase tracking-wider flex items-center justify-between">
+        {/* Ticket stub header */}
+        <div className="flex items-center justify-between bg-gradient-to-r from-[var(--pink)]/30 to-[var(--gold)]/20 px-5 py-3 text-[11px] font-semibold tracking-[0.18em] text-[var(--gold)] uppercase">
           <span className="flex items-center gap-1.5">
             <Ticket className="size-3.5" /> Date Reservation Pass
           </span>
           <span className="font-mono text-[10px] opacity-70">#LOVE-2026</span>
         </div>
 
-        <SummaryRow
-          icon={<Calendar className="size-4 text-[var(--pink)]" />}
-          label="Date"
-          value={formatDate(response.date)}
-        />
-        <SummaryRow
-          icon={<Clock className="size-4 text-[var(--gold)]" />}
-          label="Time"
-          value={formatTime(response.time)}
-        />
-        <SummaryRow
-          icon={<Utensils className="size-4 text-[var(--pink-soft)]" />}
-          label="Food Choice"
-          value={getFoodLabel(response.foodChoice)}
-        />
+        {/* Perforation */}
+        <div className="mx-5 border-t border-dashed border-white/25" />
+
+        <div className="space-y-3.5 px-5 py-4">
+          <SummaryRow
+            icon={<Calendar className="size-4 text-[var(--pink-soft)]" />}
+            label="Date"
+            value={formatDate(response.date)}
+          />
+          <SummaryRow
+            icon={<Clock className="size-4 text-[var(--gold)]" />}
+            label="Time"
+            value={formatTime(response.time)}
+          />
+          <SummaryRow
+            icon={<Utensils className="size-4 text-[var(--lilac)]" />}
+            label="Restaurant"
+            value={getFoodLabel(response.foodChoice)}
+          />
+        </div>
       </div>
     </div>
   )
 }
 
 function SummaryRow({
-
   icon,
   label,
   value,
@@ -144,12 +170,11 @@ function SummaryRow({
     <div className="flex items-center justify-between gap-3 text-sm">
       <div className="flex items-center gap-2 text-muted-foreground">
         {icon}
-        <span className="text-xs sm:text-sm font-medium">{label}</span>
+        <span className="text-xs font-medium sm:text-sm">{label}</span>
       </div>
-      <span className="font-semibold text-foreground text-glow text-xs sm:text-sm">{value}</span>
+      <span className="text-glow text-xs font-semibold text-foreground sm:text-sm">
+        {value}
+      </span>
     </div>
   )
 }
-
-
-

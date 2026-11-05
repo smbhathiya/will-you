@@ -1,17 +1,13 @@
 # 💖 Will You... | Interactive Date & Valentine Proposal Web App (v1.0.0)
 
-**Will You...** is an interactive, playful, and ultra-romantic web application designed for unforgettable date proposals, prom invites, and Valentine requests. It features an evasive "No" button powered by GSAP spring physics, real-time 3D floating hearts with React Three Fiber, a custom date & time slot planner, 4 instant theme color palettes, and a downloadable keepsake PDF date ticket pass!
+**Will You...** is an interactive, playful, and ultra-romantic web application designed for unforgettable date proposals, prom invites, and Valentine requests. It features an evasive "No" button powered by GSAP spring physics, real-time 3D floating hearts with React Three Fiber, a custom date & time slot planner, a frosted-glass romantic design, and a downloadable keepsake PDF date ticket pass!
 
 ---
 
 ## ✨ Features
 
 - 🏃 **Playful Evasive "No" Button**: The "No" button dodges mouse hover and touch gestures using GSAP spring physics while the "Yes" button grows bigger and more enticing with each dodge attempt.
-- 🎨 **Multi-Theme Design System**: Switch instantly between 4 curated romantic themes with live `localStorage` persistence:
-  - 🌹 **Velvet Rose** (Deep Crimson & Champagne Gold)
-  - 🌸 **Sweet Blush** (Soft Rose Pink & Warm Yellow)
-  - 🔮 **Midnight Romance** (Deep Purple & Neon Gold)
-  - 🥂 **Champagne Glow** (Rich Amber & Warm Cream)
+- 🎨 **Frosted-Glass Romance Design**: A single rose, blush and champagne palette, with frosted glass panels floating over softly drifting colour orbs, sparkles and rising hearts.
 - 💎 **Interactive 3D Graphics & Petals**: Background 3D extruded hearts built with Three.js / React Three Fiber (`@react-three/fiber`, `@react-three/drei`) with pointer parallax movement and floating heart particle animations (`FloatingPetals`).
 - 📅 **Custom Romantic Date & Time Selector**:
   - **Date Picker**: Custom calendar grid with month navigation and past-date protection.
@@ -19,7 +15,7 @@
   - **Food & Cuisine Grid**: Choice of Burger, Pizza, Sushi, Pasta, Ice Cream, or Surprise Me.
 - 🎟️ **Keepsake PDF Date Ticket**: Generates a printable A6 VIP Date Reservation Pass using `@react-pdf/renderer` for saving as a memory.
 - 💾 **Saved Responses**: Each answer (date, time, food, dodge count) is saved to PostgreSQL via Drizzle ORM; `localStorage` remembers it so a returning visitor goes straight to the celebration pass.
-- ✏️ **Hardcoded Invite**: The recipient name and default theme live in `lib/invite-config.ts`. Edit them there; there's no sign-up or invite builder.
+- ✏️ **Hardcoded Invite**: The recipient name lives in `lib/invite-config.ts`. Edit them there; there's no sign-up or invite builder.
 - 📱 **Fully Responsive & Accessible**: Supports touch gestures, `prefers-reduced-motion` fallbacks, and vector icons from `lucide-react`.
 
 ---
@@ -101,7 +97,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 will-you/
 ├── app/
 │   ├── actions.ts              # Server action that saves responses
-│   ├── globals.css             # Multi-theme design tokens & custom keyframes
+│   ├── globals.css             # Theme tokens, glass utilities & keyframes
 │   ├── icon.svg                # Custom SVG app icon / favicon
 │   ├── layout.tsx              # Root layout & Metadata configuration
 │   └── page.tsx                # The invitation itself
@@ -119,12 +115,12 @@ will-you/
 │   │   ├── InviteFlow.tsx      # Main multi-step proposal state controller
 │   │   ├── RomanticDatePicker.tsx # Custom calendar grid picker
 │   │   └── TimeSelectDropdown.tsx # 30-minute interval time slot selector
-│   └── ThemeSelector.tsx       # Instant theme selector widget
+│   └── RomanticBackground.tsx  # Glowing orbs, sparkles & rising hearts
 ├── db/
 │   ├── index.ts                # Database connection setup
 │   └── schema.ts               # Drizzle schema (responses)
 ├── lib/
-│   ├── invite-config.ts        # Hardcoded recipient name & theme
+│   ├── invite-config.ts        # Hardcoded recipient name
 │   ├── food-options.ts         # Cuisine options & Lucide icon mappings
 │   ├── types.ts                # TypeScript types & interfaces
 │   └── utils.ts                # Helper utilities (cn, clsx)
