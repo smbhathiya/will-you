@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useSyncExternalStore } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import dynamic from "next/dynamic"
 import gsap from "gsap"
 import {
@@ -10,9 +10,12 @@ import {
   Clock,
   Utensils,
   CheckCircle2,
+  Download,
 } from "lucide-react"
 
 import { getFoodLabel } from "@/lib/food-options"
+import { formatDate, formatTime } from "@/lib/format"
+import { downloadKeepsake } from "@/lib/keepsake"
 import type { ResponseData } from "@/lib/types"
 
 const CelebrationScene = dynamic(
@@ -21,31 +24,6 @@ const CelebrationScene = dynamic(
     ssr: false,
   }
 )
-
-function formatDate(dateStr: string) {
-  if (!dateStr) return "Upcoming Date"
-  const date = new Date(dateStr.includes("T") ? dateStr : `${dateStr}T00:00:00`)
-  if (isNaN(date.getTime())) return dateStr
-  return date.toLocaleDateString(undefined, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  })
-}
-
-function formatTime(timeStr: string) {
-  if (!timeStr) return "7:00 PM"
-  if (timeStr.includes("AM") || timeStr.includes("PM")) return timeStr
-  const [hours, minutes] = timeStr.split(":").map(Number)
-  if (isNaN(hours)) return timeStr
-  const date = new Date()
-  date.setHours(hours, minutes || 0, 0, 0)
-  return date.toLocaleTimeString(undefined, {
-    hour: "numeric",
-    minute: "2-digit",
-  })
-}
 
 function subscribeToReducedMotion(callback: () => void) {
   const mql = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -69,6 +47,7 @@ export function CelebrateScreen({
   recipientName?: string | null
 }) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const [downloading, setDownloading] = useState(false)
   const reducedMotion = useSyncExternalStore(
     subscribeToReducedMotion,
     getReducedMotionSnapshot,
@@ -153,6 +132,24 @@ export function CelebrateScreen({
           />
         </div>
       </div>
+
+      <button
+        data-stagger
+        type="button"
+        disabled={downloading}
+        onClick={async () => {
+          setDownloading(true)
+          try {
+            await downloadKeepsake(response, recipientName)
+          } finally {
+            setDownloading(false)
+          }
+        }}
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold text-foreground glass-soft transition-all hover:bg-white/12 disabled:opacity-60"
+      >
+        <Download className="size-4 text-[var(--pink-soft)]" />
+        {downloading ? "Preparing keepsake..." : "Download our keepsake"}
+      </button>
     </div>
   )
 }

@@ -11,6 +11,7 @@ import { CelebrateScreen } from "@/components/invite/CelebrateScreen"
 import { RomanticBackground } from "@/components/RomanticBackground"
 import { submitResponse } from "@/app/actions"
 import { INVITE, INVITE_STORAGE_ID } from "@/lib/invite-config"
+import { downloadKeepsake } from "@/lib/keepsake"
 import type { ResponseData } from "@/lib/types"
 
 type Screen = "findme" | "ask" | "details" | "celebrate"
@@ -97,6 +98,10 @@ export function InviteFlow() {
       }
       setResponse(data)
       setScreen("celebrate")
+      // Auto-save a keepsake image; the celebrate screen also has a button for re-downloading
+      downloadKeepsake(data, INVITE.recipientName).catch((err) =>
+        console.error("Keepsake download failed", err)
+      )
     } catch {
       setErrorMessage(
         "Something went wrong saving your answer. Please try again."
