@@ -18,7 +18,8 @@
   - **Time Slot Selector**: Dropdown selection with 30-minute intervals from 08:00 AM to 11:30 PM (no manual typing required).
   - **Food & Cuisine Grid**: Choice of Burger, Pizza, Sushi, Pasta, Ice Cream, or Surprise Me.
 - 🎟️ **Keepsake PDF Date Ticket**: Generates a printable A6 VIP Date Reservation Pass using `@react-pdf/renderer` for saving as a memory.
-- 💾 **Persistent Response Memory**: Visiting an already-submitted invitation link (`/invite/[slug]`) automatically retrieves response details from PostgreSQL via Drizzle ORM (with `localStorage` fallback) and displays the celebration pass directly.
+- 💾 **Saved Responses**: Each answer (date, time, food, dodge count) is saved to PostgreSQL via Drizzle ORM; `localStorage` remembers it so a returning visitor goes straight to the celebration pass.
+- ✏️ **Hardcoded Invite**: The recipient name and default theme live in `lib/invite-config.ts`. Edit them there; there's no sign-up or invite builder.
 - 📱 **Fully Responsive & Accessible**: Supports touch gestures, `prefers-reduced-motion` fallbacks, and vector icons from `lucide-react`.
 
 ---
@@ -99,14 +100,11 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 ```text
 will-you/
 ├── app/
-│   ├── actions.ts              # Server action for generating invite links
+│   ├── actions.ts              # Server action that saves responses
 │   ├── globals.css             # Multi-theme design tokens & custom keyframes
 │   ├── icon.svg                # Custom SVG app icon / favicon
 │   ├── layout.tsx              # Root layout & Metadata configuration
-│   ├── page.tsx                # Landing page & proposal generator builder
-│   └── invite/[slug]/
-│       ├── actions.ts          # Response submission server actions
-│       └── page.tsx            # Recipient invitation view page
+│   └── page.tsx                # The invitation itself
 ├── components/
 │   ├── 3d/
 │   │   ├── Background3DCanvas.tsx
@@ -124,8 +122,9 @@ will-you/
 │   └── ThemeSelector.tsx       # Instant theme selector widget
 ├── db/
 │   ├── index.ts                # Database connection setup
-│   └── schema.ts               # Drizzle schema (invites, responses)
+│   └── schema.ts               # Drizzle schema (responses)
 ├── lib/
+│   ├── invite-config.ts        # Hardcoded recipient name & theme
 │   ├── food-options.ts         # Cuisine options & Lucide icon mappings
 │   ├── types.ts                # TypeScript types & interfaces
 │   └── utils.ts                # Helper utilities (cn, clsx)

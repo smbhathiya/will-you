@@ -11,26 +11,16 @@ import { DetailsScreen } from "@/components/invite/DetailsScreen"
 import { CelebrateScreen } from "@/components/invite/CelebrateScreen"
 import { ThemeSelector } from "@/components/ThemeSelector"
 import { CosmicBackground } from "@/components/CosmicBackground"
-import { submitResponse } from "@/app/invite/[slug]/actions"
-import { isValidThemeId } from "@/lib/themes"
-import type { Invite, ResponseData } from "@/lib/types"
+import { submitResponse } from "@/app/actions"
+import { INVITE, INVITE_STORAGE_ID } from "@/lib/invite-config"
+import type { ResponseData } from "@/lib/types"
 
 type Screen = "findme" | "ask" | "details" | "celebrate"
 
-export function InviteFlow({
-  invite,
-  initialResponse,
-  embedded = false,
-}: {
-  invite: Invite
-  initialResponse?: ResponseData | null
-  /** True when rendered inside another page's layout (e.g. the homepage live preview) — skips owning the page-level cosmic background/theme selector, which the host page already provides. */
-  embedded?: boolean
-}) {
+export function InviteFlow() {
   const [response, setResponse] = useState<ResponseData | null>(() => {
-    if (initialResponse) return initialResponse
     if (typeof window !== "undefined") {
-      const localData = localStorage.getItem(`invite-response-${invite.id}`)
+      const localData = localStorage.getItem(`invite-response-${INVITE_STORAGE_ID}`)
       if (localData) {
         try {
           return JSON.parse(localData)
@@ -44,9 +34,8 @@ export function InviteFlow({
 
   const [screen, setScreen] = useState<Screen>(() => {
     if (response) return "celebrate"
-    if (invite.id === "demo-id") return "ask"
     if (typeof window !== "undefined") {
-      if (localStorage.getItem(`invite-findme-seen-${invite.id}`)) return "ask"
+      if (localStorage.getItem(`invite-findme-seen-${INVITE_STORAGE_ID}`)) return "ask"
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "ask"
     }
     return "findme"
@@ -67,7 +56,7 @@ export function InviteFlow({
 
   function handleFindMeContinue() {
     if (typeof window !== "undefined") {
-      localStorage.setItem(`invite-findme-seen-${invite.id}`, "1")
+      localStorage.setItem(`invite-findme-seen-${INVITE_STORAGE_ID}`, "1")
     }
     setScreen("ask")
   }
@@ -77,17 +66,14 @@ export function InviteFlow({
     setSubmitting(true)
     setErrorMessage(null)
     try {
-      if (invite.id !== "demo-id") {
-        await submitResponse({
-          inviteId: invite.id,
-          date: data.date,
-          time: data.time,
-          foodChoice: data.foodChoice,
-          dodgeCount: String(dodgeCount),
-        })
-      }
+      await submitResponse({
+        date: data.date,
+        time: data.time,
+        foodChoice: data.foodChoice,
+        dodgeCount: String(dodgeCount),
+      })
       if (typeof window !== "undefined") {
-        localStorage.setItem(`invite-response-${invite.id}`, JSON.stringify(data))
+        localStorage.setItem(`invite-response-${INVITE_STORAGE_ID}`, JSON.stringify(data))
       }
       setResponse(data)
       setScreen("celebrate")
@@ -99,12 +85,10 @@ export function InviteFlow({
   }
 
 
-  const themeId = isValidThemeId(invite.theme) ? invite.theme : undefined
-
   if (screen === "findme") {
     return (
       <>
-        {!embedded && <ThemeSelector initialThemeId={themeId} />}
+        <ThemeSelector initialThemeId={INVITE.theme} />
         <FindMeScreen onContinue={handleFindMeContinue} />
       </>
     )
@@ -112,12 +96,8 @@ export function InviteFlow({
 
   return (
     <>
-      {!embedded && (
-        <>
-          <CosmicBackground />
-          <ThemeSelector initialThemeId={themeId} />
-        </>
-      )}
+      <CosmicBackground />
+      <ThemeSelector initialThemeId={INVITE.theme} />
 
       <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-6 px-4 py-10 my-auto">
         <div className="flex size-12 items-center justify-center rounded-full bg-gradient-to-br from-[var(--pink)] via-[var(--pink-soft)] to-[var(--gold)] shadow-[0_8px_30px_rgba(255,42,109,0.5)] animate-pulse-glow">
@@ -127,7 +107,7 @@ export function InviteFlow({
         <div ref={screenRef} className="w-full">
           {screen === "ask" && (
             <AskScreen
-              recipientName={invite.recipientName}
+              recipientName={INVITE.recipientName}
               onYes={(count) => {
                 setDodgeCount(count)
                 setScreen("details")
@@ -138,7 +118,7 @@ export function InviteFlow({
             <DetailsScreen onSubmit={handleSubmit} submitting={submitting} errorMessage={errorMessage} />
           )}
           {screen === "celebrate" && response && (
-            <CelebrateScreen response={response} recipientName={invite.recipientName} />
+            <CelebrateScreen response={response} recipientName={INVITE.recipientName} />
           )}
         </div>
       </div>
