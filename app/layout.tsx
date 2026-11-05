@@ -2,7 +2,6 @@ import { Fredoka, Outfit } from "next/font/google"
 import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 
 const fredoka = Fredoka({
@@ -44,12 +43,10 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(fredoka.variable, outfit.variable)}
+      className={cn("dark", fredoka.variable, outfit.variable)}
     >
       <body className={cn("antialiased font-body")}>
-        <ThemeProvider forcedTheme="dark" defaultTheme="dark">
-          {children}
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   )

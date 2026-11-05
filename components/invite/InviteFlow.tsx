@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import gsap from "gsap"
 import { Heart } from "lucide-react"
 
@@ -15,7 +15,23 @@ import type { ResponseData } from "@/lib/types"
 
 type Screen = "findme" | "ask" | "details" | "celebrate"
 
+const noopSubscribe = () => () => {}
+
+/**
+ * The starting screen depends on localStorage (already answered? intro seen?), which the
+ * server can't read. Render nothing on the server and during hydration, then the real
+ * screen right after, so server and client HTML always match.
+ */
+function useHydrated() {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  )
+}
+
 export function InviteFlow() {
+  const hydrated = useHydrated()
   const [response, setResponse] = useState<ResponseData | null>(() => {
     if (typeof window !== "undefined") {
       const localData = localStorage.getItem(
@@ -54,7 +70,7 @@ export function InviteFlow() {
       { opacity: 0, scale: 0.95, y: 16 },
       { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power2.out" }
     )
-  }, [screen])
+  }, [screen, hydrated])
 
   function handleFindMeContinue() {
     if (typeof window !== "undefined") {
@@ -89,6 +105,8 @@ export function InviteFlow() {
       setSubmitting(false)
     }
   }
+
+  if (!hydrated) return null
 
   if (screen === "findme") {
     return <FindMeScreen onContinue={handleFindMeContinue} />
