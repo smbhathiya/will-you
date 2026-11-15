@@ -19,6 +19,7 @@ import { getDateTime, downloadCalendarEvent } from "@/lib/calendar"
 import { getFoodLabel } from "@/lib/food-options"
 import { formatTime } from "@/lib/format"
 import { downloadKeepsake, randomQuote } from "@/lib/keepsake"
+import type { ProposalTemplate } from "@/lib/templates"
 import type { ResponseData } from "@/lib/types"
 
 const CelebrationScene = dynamic(
@@ -46,11 +47,13 @@ export function CelebrateScreen({
   response,
   recipientName,
   justSubmitted = false,
+  template,
 }: {
   response: ResponseData
   recipientName?: string | null
   /** True right after they confirm: plays confetti and auto-downloads the keepsake. */
   justSubmitted?: boolean
+  template?: ProposalTemplate
 }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const autoDownloaded = useRef(false)
@@ -68,7 +71,7 @@ export function CelebrateScreen({
   async function saveKeepsake() {
     setStatus("saving")
     try {
-      await downloadKeepsake(response, recipientName, quote)
+      await downloadKeepsake(response, recipientName, quote, response.themeId)
       setStatus("saved")
     } catch (err) {
       console.error("Keepsake download failed", err)
@@ -122,12 +125,12 @@ export function CelebrateScreen({
         className="-mt-2 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-[var(--pink-soft)] uppercase glass-soft"
       >
         <CheckCircle2 className="size-3.5" />
-        <span>Date confirmed</span>
+        <span>{template?.badge || "Confirmed"}</span>
       </div>
 
       <div data-stagger className="space-y-2">
         <h1 className="bg-gradient-to-r from-[var(--cream)] via-[var(--pink-soft)] to-[var(--gold)] bg-clip-text font-display text-4xl font-bold text-transparent drop-shadow-[0_2px_18px_rgba(255,77,141,0.45)] sm:text-5xl">
-          It&apos;s a date!
+          {template?.celebrationTitle || "It's a date!"}
         </h1>
         <p className="text-sm text-balance text-muted-foreground sm:text-base">
           I&apos;ll be there at{" "}

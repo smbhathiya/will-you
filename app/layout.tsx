@@ -17,7 +17,6 @@ const outfit = Outfit({
 })
 
 export const metadata: Metadata = {
-
   title: "Will You",
   description: " ",
   icons: {
@@ -33,7 +32,6 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 }
 
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -45,9 +43,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("dark", fredoka.variable, outfit.variable)}
     >
-      <body className={cn("antialiased font-body")}>
-        {children}
-      </body>
+      <body className={cn("font-body antialiased")}>{children}</body>
     </html>
   )
 }

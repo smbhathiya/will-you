@@ -2,6 +2,7 @@ import { getDateTime } from "@/lib/calendar"
 import { downloadBlob } from "@/lib/download"
 import { getFoodLabel } from "@/lib/food-options"
 import { formatTime } from "@/lib/format"
+import { THEME_STYLES, type ThemeStyle } from "@/lib/templates"
 import type { ResponseData } from "@/lib/types"
 
 export const LOVE_QUOTES = [
@@ -18,22 +19,30 @@ export function randomQuote() {
   return LOVE_QUOTES[Math.floor(Math.random() * LOVE_QUOTES.length)]
 }
 
-/** Logical size (Instagram portrait); rendered at SCALE× for crisp phone screens. */
+/** Logical size (Instagram portrait); rendered at 2x for crisp phone screens. */
 const W = 1080
 const H = 1350
 const SCALE = 2
 
-const C = {
-  deep: "#14081a",
-  mid: "#2a1031",
-  mid2: "#3f1646",
-  pink: "#ff4d8d",
-  pinkSoft: "#ff9ec7",
-  gold: "#ffcba4",
-  lilac: "#c49bff",
-  cream: "#fff5f9",
-  muted: "#ecc9dc",
+function getThemePalette(themeId?: ThemeStyle) {
+  const theme =
+    themeId && THEME_STYLES[themeId]
+      ? THEME_STYLES[themeId]
+      : THEME_STYLES.midnight
+  return {
+    deep: theme.bgDeep,
+    mid: theme.bgMid,
+    mid2: theme.bgMid2,
+    pink: theme.pink,
+    pinkSoft: theme.pinkSoft,
+    gold: theme.gold,
+    lilac: theme.lilac,
+    cream: theme.cream,
+    muted: theme.mutedText,
+  }
 }
+
+let C = getThemePalette("midnight")
 
 type Ctx = CanvasRenderingContext2D
 
@@ -287,8 +296,10 @@ function drawGrain(ctx: Ctx) {
 export async function renderKeepsake(
   response: ResponseData,
   recipientName: string | null | undefined,
-  quote: string
+  quote: string,
+  themeId?: ThemeStyle
 ): Promise<Blob> {
+  C = getThemePalette(themeId || response.themeId)
   const display = fontFamily("--font-display", "Fredoka, sans-serif")
   const body = fontFamily("--font-body", "Outfit, sans-serif")
   await Promise.all([
@@ -702,8 +713,14 @@ export async function renderKeepsake(
 export async function downloadKeepsake(
   response: ResponseData,
   recipientName?: string | null,
-  quote: string = randomQuote()
+  quote: string = randomQuote(),
+  themeId?: ThemeStyle
 ) {
-  const blob = await renderKeepsake(response, recipientName, quote)
+  const blob = await renderKeepsake(
+    response,
+    recipientName,
+    quote,
+    themeId || response.themeId
+  )
   downloadBlob(blob, `our-date-${response.date || "keepsake"}.png`)
 }

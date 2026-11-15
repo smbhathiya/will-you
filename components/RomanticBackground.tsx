@@ -20,7 +20,14 @@ type RGB = [number, number, number]
 
 /** Depth layers: far stars are tiny/slow, near stars are bigger, faster and glow. */
 const LAYERS = [
-  { share: 0.55, minR: 0.35, maxR: 0.75, drift: 0.012, parallax: 4, alpha: 0.55 },
+  {
+    share: 0.55,
+    minR: 0.35,
+    maxR: 0.75,
+    drift: 0.012,
+    parallax: 4,
+    alpha: 0.55,
+  },
   { share: 0.32, minR: 0.7, maxR: 1.2, drift: 0.03, parallax: 10, alpha: 0.75 },
   { share: 0.13, minR: 1.2, maxR: 2.0, drift: 0.06, parallax: 20, alpha: 0.95 },
 ] as const
@@ -31,7 +38,14 @@ function makeGlowSprite([r, g, b]: RGB) {
   const c = document.createElement("canvas")
   c.width = c.height = size
   const g2 = c.getContext("2d")!
-  const grad = g2.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+  const grad = g2.createRadialGradient(
+    size / 2,
+    size / 2,
+    0,
+    size / 2,
+    size / 2,
+    size / 2
+  )
   grad.addColorStop(0, "rgba(255,255,255,1)")
   grad.addColorStop(0.12, `rgba(${r},${g},${b},0.95)`)
   grad.addColorStop(0.35, `rgba(${r},${g},${b},0.28)`)
@@ -74,17 +88,24 @@ export function RomanticBackground() {
 
     // ---------- Stars ----------
     const MAX_STARS = 340
-    const sx = new Float32Array(MAX_STARS), sy = new Float32Array(MAX_STARS),
-      sr = new Float32Array(MAX_STARS), sp = new Float32Array(MAX_STARS),
-      so = new Float32Array(MAX_STARS), sl = new Uint8Array(MAX_STARS),
-      sc = new Uint8Array(MAX_STARS), sf = new Uint8Array(MAX_STARS)
+    const sx = new Float32Array(MAX_STARS),
+      sy = new Float32Array(MAX_STARS),
+      sr = new Float32Array(MAX_STARS),
+      sp = new Float32Array(MAX_STARS),
+      so = new Float32Array(MAX_STARS),
+      sl = new Uint8Array(MAX_STARS),
+      sc = new Uint8Array(MAX_STARS),
+      sf = new Uint8Array(MAX_STARS)
     let starCount = 0
 
     function initStars() {
       starCount = Math.round(Math.min(MAX_STARS, Math.max(140, (W * H) / 4200)))
       let i = 0
       LAYERS.forEach((layer, li) => {
-        const n = li === LAYERS.length - 1 ? starCount - i : Math.round(starCount * layer.share)
+        const n =
+          li === LAYERS.length - 1
+            ? starCount - i
+            : Math.round(starCount * layer.share)
         for (let k = 0; k < n; k++, i++) {
           sx[i] = Math.random() * W
           sy[i] = Math.random() * H
@@ -101,7 +122,10 @@ export function RomanticBackground() {
     }
 
     // ---------- Parallax (pointer) ----------
-    let px = 0, py = 0, tpx = 0, tpy = 0
+    let px = 0,
+      py = 0,
+      tpx = 0,
+      tpy = 0
     function onPointerMove(e: PointerEvent) {
       tpx = (e.clientX / W) * 2 - 1
       tpy = (e.clientY / H) * 2 - 1
@@ -135,8 +159,10 @@ export function RomanticBackground() {
           gfx.strokeStyle = `rgb(${cr},${cg},${cb})`
           gfx.lineWidth = 0.8
           gfx.beginPath()
-          gfx.moveTo(x - len, y); gfx.lineTo(x + len, y)
-          gfx.moveTo(x, y - len); gfx.lineTo(x, y + len)
+          gfx.moveTo(x - len, y)
+          gfx.lineTo(x + len, y)
+          gfx.moveTo(x, y - len)
+          gfx.lineTo(x, y + len)
           gfx.stroke()
         }
       }
@@ -144,7 +170,17 @@ export function RomanticBackground() {
     }
 
     // ---------- Shooting stars ----------
-    const shoot = { active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 0, len: 0, color: 0 }
+    const shoot = {
+      active: false,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      life: 0,
+      maxLife: 0,
+      len: 0,
+      color: 0,
+    }
     let nextShoot = 2500 + Math.random() * 4000
     function updateShootingStar(now: number, dt: number) {
       if (!shoot.active && now > nextShoot) {
@@ -194,17 +230,49 @@ export function RomanticBackground() {
 
     // ---------- Rising hearts ----------
     const MH = 10
-    const hx = new Float32Array(MH), hy = new Float32Array(MH), hv = new Float32Array(MH),
-      hs = new Float32Array(MH), ha = new Float32Array(MH), hw = new Float32Array(MH),
+    const hx = new Float32Array(MH),
+      hy = new Float32Array(MH),
+      hv = new Float32Array(MH),
+      hs = new Float32Array(MH),
+      ha = new Float32Array(MH),
+      hw = new Float32Array(MH),
       hc = new Uint8Array(MH)
     let nextHeart = 0
     function heart(x: number, y: number, s: number) {
       gfx.beginPath()
       gfx.moveTo(x, y - s * 0.25)
-      gfx.bezierCurveTo(x - s * 0.5, y - s * 0.75, x - s, y - s * 0.33, x - s, y)
-      gfx.bezierCurveTo(x - s, y + s * 0.5, x - s * 0.33, y + s * 0.83, x, y + s)
-      gfx.bezierCurveTo(x + s * 0.33, y + s * 0.83, x + s, y + s * 0.5, x + s, y)
-      gfx.bezierCurveTo(x + s, y - s * 0.33, x + s * 0.5, y - s * 0.75, x, y - s * 0.25)
+      gfx.bezierCurveTo(
+        x - s * 0.5,
+        y - s * 0.75,
+        x - s,
+        y - s * 0.33,
+        x - s,
+        y
+      )
+      gfx.bezierCurveTo(
+        x - s,
+        y + s * 0.5,
+        x - s * 0.33,
+        y + s * 0.83,
+        x,
+        y + s
+      )
+      gfx.bezierCurveTo(
+        x + s * 0.33,
+        y + s * 0.83,
+        x + s,
+        y + s * 0.5,
+        x + s,
+        y
+      )
+      gfx.bezierCurveTo(
+        x + s,
+        y - s * 0.33,
+        x + s * 0.5,
+        y - s * 0.75,
+        x,
+        y - s * 0.25
+      )
       gfx.closePath()
       gfx.fill()
     }
@@ -234,7 +302,11 @@ export function RomanticBackground() {
         const [r, g, b] = palette[hc[i]]
         gfx.globalAlpha = ha[i]
         gfx.fillStyle = `rgb(${r},${g},${b})`
-        heart(hx[i] + Math.sin(now * 0.001 + hw[i]) * 14 - px * 14, hy[i] - py * 14, hs[i])
+        heart(
+          hx[i] + Math.sin(now * 0.001 + hw[i]) * 14 - px * 14,
+          hy[i] - py * 14,
+          hs[i]
+        )
       }
       gfx.globalAlpha = 1
     }
@@ -283,7 +355,10 @@ export function RomanticBackground() {
   }, [reducedMotion])
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,var(--bg-mid-2)_0%,var(--bg-mid)_45%,var(--bg-deep)_100%)]" />
       <div className="romance-orb -top-[15vmax] -left-[15vmax] size-[55vmax] bg-[var(--pink)]" />
       <div

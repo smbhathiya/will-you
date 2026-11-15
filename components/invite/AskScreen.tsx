@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useCallback, useRef, useState } from "react"
 import gsap from "gsap"
@@ -6,42 +6,7 @@ import { Heart, Sparkles, XCircle } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-
-
-const STAGES = [
-  {
-    title: "Will you go on a date with me?",
-    subtitle: "No pressure. Okay, maybe a little pressure.",
-  },
-  {
-    title: "Wait, let me ask again.",
-    subtitle: "Are you sure about that?",
-  },
-  {
-    title: "Let's try that one more time.",
-    subtitle: "I promise it'll be worth it.",
-  },
-  {
-    title: "Okay, but for real this time.",
-    subtitle: "The “no” button is getting shy.",
-  },
-  {
-    title: "C'mon, one more chance?",
-    subtitle: "It's dodging because it's nervous, not because I am.",
-  },
-  {
-    title: "This is getting embarrassing for that button.",
-    subtitle: "It's sweating.",
-  },
-  {
-    title: "The “yes” button is huge now.",
-    subtitle: "Can you even miss it?",
-  },
-  {
-    title: "Okay, last one. Just say yes already!",
-    subtitle: "The “no” button has officially given up.",
-  },
-]
+import { PROPOSAL_TEMPLATES, type ProposalTemplate } from "@/lib/templates"
 
 const MAX_YES_SCALE = 1.5
 const MIN_NO_FONT_PX = 12
@@ -52,16 +17,19 @@ const MAX_DODGE_ATTEMPTS = 12
 export function AskScreen({
   onYes,
   recipientName,
+  template = PROPOSAL_TEMPLATES.date,
 }: {
   onYes: (dodgeCount: number) => void
   recipientName?: string | null
+  template?: ProposalTemplate
 }) {
   const [dodgeCount, setDodgeCount] = useState(0)
   const areaRef = useRef<HTMLDivElement>(null)
   const noRef = useRef<HTMLButtonElement>(null)
   const yesRef = useRef<HTMLButtonElement>(null)
 
-  const stage = STAGES[Math.min(dodgeCount, STAGES.length - 1)]
+  const stages = template.stages || PROPOSAL_TEMPLATES.date.stages
+  const stage = stages[Math.min(dodgeCount, stages.length - 1)]
 
   const dodge = useCallback(() => {
     const area = areaRef.current
@@ -107,7 +75,11 @@ export function AskScreen({
 
     if (yesRef.current) {
       const nextScale = Math.min(1 + (dodgeCount + 1) * 0.07, MAX_YES_SCALE)
-      gsap.to(yesRef.current, { scale: nextScale, duration: 0.4, ease: "back.out(2)" })
+      gsap.to(yesRef.current, {
+        scale: nextScale,
+        duration: 0.4,
+        ease: "back.out(2)",
+      })
     }
 
     setDodgeCount((count) => count + 1)
@@ -127,16 +99,20 @@ export function AskScreen({
 
   return (
     <div className="flex flex-col items-center gap-6 text-center">
-      <div className="glass-soft inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-[var(--pink-soft)] uppercase">
+      <div className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-[var(--pink-soft)] uppercase glass-soft">
         <Sparkles className="size-3.5" />
-        <span>A little question</span>
+        <span>{template.badge || "A little question"}</span>
       </div>
 
       <div className="space-y-3">
-        <h1 className="font-display text-3xl leading-tight font-semibold text-balance text-foreground text-glow sm:text-4xl">
-          {recipientName ? `${recipientName}, ${stage.title.charAt(0).toLowerCase()}${stage.title.slice(1)}` : stage.title}
+        <h1 className="text-glow font-display text-3xl leading-tight font-semibold text-balance text-foreground sm:text-4xl">
+          {recipientName
+            ? `${recipientName}, ${stage.title.charAt(0).toLowerCase()}${stage.title.slice(1)}`
+            : stage.title}
         </h1>
-        <p className="text-balance text-muted-foreground text-sm sm:text-base">{stage.subtitle}</p>
+        <p className="text-sm text-balance text-muted-foreground sm:text-base">
+          {stage.subtitle}
+        </p>
       </div>
 
       <div
@@ -157,7 +133,7 @@ export function AskScreen({
           }}
           className={cn(
             buttonVariants({ variant: "default" }),
-            "btn-romance font-display flex h-15 items-center gap-2 rounded-full border-none px-11 text-lg font-bold"
+            "flex h-15 items-center gap-2 rounded-full border-none btn-romance px-11 font-display text-lg font-bold"
           )}
           style={{ willChange: "transform" }}
         >
@@ -173,7 +149,7 @@ export function AskScreen({
           aria-label="No"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "glass-soft flex min-h-[44px] min-w-[44px] touch-none items-center gap-1.5 rounded-full text-[var(--muted-text)] hover:bg-white/10"
+            "flex min-h-[44px] min-w-[44px] touch-none items-center gap-1.5 rounded-full text-[var(--muted-text)] glass-soft hover:bg-white/10"
           )}
           style={{
             fontSize: `${noFontSize}px`,
@@ -193,5 +169,3 @@ export function AskScreen({
     </div>
   )
 }
-
-

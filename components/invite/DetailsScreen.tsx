@@ -78,7 +78,7 @@ export function DetailsScreen({
         {/* Food Choice Grid */}
         <div className="flex flex-col gap-2 text-left">
           <Label className="pl-1 text-[11px] font-semibold tracking-[0.18em] text-[var(--muted-text)]/80 uppercase">
-            Restaurant
+            Date Experience & Dining
           </Label>
           <RadioGroup
             value={foodChoice}
@@ -91,19 +91,22 @@ export function DetailsScreen({
                   <label
                     key={option.value}
                     htmlFor={`food-${option.value}`}
-                    className="group relative flex min-h-[84px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl px-2 py-3 text-center glass-soft transition-all hover:-translate-y-0.5 hover:bg-white/10 has-data-checked:border-[var(--pink-soft)] has-data-checked:bg-gradient-to-br has-data-checked:from-[var(--pink)]/35 has-data-checked:to-[var(--gold)]/15 has-data-checked:shadow-[0_8px_24px_-8px_var(--pink),inset_0_1px_0_rgba(255,255,255,0.3)]"
+                    className="group relative flex min-h-[96px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-3 text-center glass-soft transition-all hover:-translate-y-0.5 hover:bg-white/10 has-data-checked:border-[var(--pink-soft)] has-data-checked:bg-gradient-to-br has-data-checked:from-[var(--pink)]/35 has-data-checked:to-[var(--gold)]/15 has-data-checked:shadow-[0_8px_24px_-8px_var(--pink),inset_0_1px_0_rgba(255,255,255,0.3)]"
                   >
                     <RadioGroupItem
                       id={`food-${option.value}`}
                       value={option.value}
                       className="absolute inset-0 z-0 size-full rounded-2xl border-none bg-transparent after:inset-0 data-checked:bg-transparent"
                     />
-                    <span className="pointer-events-none relative z-10 flex flex-col items-center gap-1.5">
+                    <span className="pointer-events-none relative z-10 flex flex-col items-center gap-1">
                       <span className="flex size-9 items-center justify-center rounded-full bg-white/10 transition-colors group-has-data-checked:bg-white/25">
                         <IconComponent className="size-5 text-[var(--pink-soft)] group-has-data-checked:text-white" />
                       </span>
                       <span className="text-xs font-semibold text-foreground">
                         {option.label}
+                      </span>
+                      <span className="line-clamp-1 text-[10px] text-muted-foreground/80">
+                        {option.description}
                       </span>
                     </span>
                   </label>

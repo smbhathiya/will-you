@@ -1,11 +1,26 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Heart } from "lucide-react"
+import {
+  ChevronLeft,
+  ChevronRight,
+  Calendar as CalendarIcon,
+  Heart,
+} from "lucide-react"
 
 const MONTH_NAMES = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ]
 
 const DAYS_OF_WEEK = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
@@ -20,7 +35,9 @@ export function RomanticDatePicker({
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
-  const initialDate = selectedDate ? new Date(`${selectedDate}T00:00:00`) : today
+  const initialDate = selectedDate
+    ? new Date(`${selectedDate}T00:00:00`)
+    : today
 
   const [currentMonth, setCurrentMonth] = useState(initialDate.getMonth())
   const [currentYear, setCurrentYear] = useState(initialDate.getFullYear())
@@ -51,7 +68,11 @@ export function RomanticDatePicker({
   function formatSelectedDisplay(dateStr: string) {
     if (!dateStr) return "Choose Date"
     const d = new Date(`${dateStr}T00:00:00`)
-    return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })
+    return d.toLocaleDateString(undefined, {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    })
   }
 
   return (
@@ -61,11 +82,17 @@ export function RomanticDatePicker({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        className="glass-soft flex h-13 w-full items-center justify-between rounded-2xl px-4 text-sm font-medium text-foreground outline-none transition-all hover:bg-white/10 focus-visible:border-[var(--pink-soft)] focus-visible:ring-2 focus-visible:ring-[var(--pink)]/30"
+        className="flex h-13 w-full items-center justify-between rounded-2xl px-4 text-sm font-medium text-foreground glass-soft transition-all outline-none hover:bg-white/10 focus-visible:border-[var(--pink-soft)] focus-visible:ring-2 focus-visible:ring-[var(--pink)]/30"
       >
         <div className="flex items-center gap-2.5">
           <CalendarIcon className="size-4.5 text-[var(--pink-soft)]" />
-          <span className={selectedDate ? "text-foreground font-semibold" : "text-muted-foreground"}>
+          <span
+            className={
+              selectedDate
+                ? "font-semibold text-foreground"
+                : "text-muted-foreground"
+            }
+          >
             {formatSelectedDisplay(selectedDate)}
           </span>
         </div>
@@ -76,13 +103,64 @@ export function RomanticDatePicker({
 
       {/* Calendar Grid Popover */}
       {isOpen && (
-        <div className="glass-strong z-30 mt-2 w-full rounded-3xl p-4 animate-in fade-in zoom-in-95 duration-200">
+        <div className="z-30 mt-2 w-full animate-in rounded-3xl p-4 glass-strong duration-200 zoom-in-95 fade-in">
+          {/* Quick Presets */}
+          <div className="mb-3 flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px]">
+            <button
+              type="button"
+              onClick={() => {
+                const target = new Date(today)
+                target.setDate(today.getDate() + 1)
+                const str = `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(target.getDate()).padStart(2, "0")}`
+                setCurrentMonth(target.getMonth())
+                setCurrentYear(target.getFullYear())
+                onSelectDate(str)
+                setIsOpen(false)
+              }}
+              className="rounded-full px-2.5 py-1 whitespace-nowrap text-muted-foreground glass-soft hover:bg-white/15 hover:text-foreground"
+            >
+              Tomorrow
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const target = new Date(today)
+                const daysUntilFri = (5 - today.getDay() + 7) % 7 || 7
+                target.setDate(today.getDate() + daysUntilFri)
+                const str = `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(target.getDate()).padStart(2, "0")}`
+                setCurrentMonth(target.getMonth())
+                setCurrentYear(target.getFullYear())
+                onSelectDate(str)
+                setIsOpen(false)
+              }}
+              className="rounded-full px-2.5 py-1 whitespace-nowrap text-muted-foreground glass-soft hover:bg-white/15 hover:text-foreground"
+            >
+              This Friday
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const target = new Date(today)
+                const daysUntilSat = (6 - today.getDay() + 7) % 7 || 7
+                target.setDate(today.getDate() + daysUntilSat)
+                const str = `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(target.getDate()).padStart(2, "0")}`
+                setCurrentMonth(target.getMonth())
+                setCurrentYear(target.getFullYear())
+                onSelectDate(str)
+                setIsOpen(false)
+              }}
+              className="rounded-full px-2.5 py-1 whitespace-nowrap text-muted-foreground glass-soft hover:bg-white/15 hover:text-foreground"
+            >
+              This Saturday
+            </button>
+          </div>
+
           {/* Header Month Navigation */}
-          <div className="flex items-center justify-between mb-3 px-1">
+          <div className="mb-3 flex items-center justify-between px-1">
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="glass-soft flex size-8 items-center justify-center rounded-full text-foreground transition-all hover:bg-white/15"
+              className="flex size-8 items-center justify-center rounded-full text-foreground glass-soft transition-all hover:bg-white/15"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -92,16 +170,19 @@ export function RomanticDatePicker({
             <button
               type="button"
               onClick={handleNextMonth}
-              className="glass-soft flex size-8 items-center justify-center rounded-full text-foreground transition-all hover:bg-white/15"
+              className="flex size-8 items-center justify-center rounded-full text-foreground glass-soft transition-all hover:bg-white/15"
             >
               <ChevronRight className="size-4" />
             </button>
           </div>
 
           {/* Days of Week Header */}
-          <div className="grid grid-cols-7 gap-1 text-center mb-1">
+          <div className="mb-1 grid grid-cols-7 gap-1 text-center">
             {DAYS_OF_WEEK.map((d) => (
-              <span key={d} className="text-[11px] font-semibold text-muted-foreground uppercase">
+              <span
+                key={d}
+                className="text-[11px] font-semibold text-muted-foreground uppercase"
+              >
                 {d}
               </span>
             ))}
@@ -134,13 +215,13 @@ export function RomanticDatePicker({
                     onSelectDate(dateStr)
                     setIsOpen(false)
                   }}
-                  className={`relative size-9 rounded-xl text-xs font-semibold flex items-center justify-center transition-all ${
+                  className={`relative flex size-9 items-center justify-center rounded-xl text-xs font-semibold transition-all ${
                     isPast
-                      ? "opacity-25 cursor-not-allowed text-muted-foreground"
+                      ? "cursor-not-allowed text-muted-foreground opacity-25"
                       : isSelected
                         ? "z-10 scale-105 bg-gradient-to-br from-[var(--pink)] to-[var(--pink-soft)] font-bold text-white shadow-[0_0_18px_-2px_var(--pink)]"
                         : isToday
-                          ? "border border-[var(--gold)] text-[var(--gold)] font-bold hover:bg-[var(--gold)]/20"
+                          ? "border border-[var(--gold)] font-bold text-[var(--gold)] hover:bg-[var(--gold)]/20"
                           : "text-foreground hover:bg-white/10"
                   }`}
                 >

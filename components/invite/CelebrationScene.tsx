@@ -59,7 +59,9 @@ function FloatingHeart({
 }
 
 export default function CelebrationScene() {
-  const [narrow] = useState(() => typeof window !== "undefined" && window.innerWidth < 500)
+  const [narrow] = useState(
+    () => typeof window !== "undefined" && window.innerWidth < 500
+  )
   const heartCount = narrow ? 3 : HEART_POSITIONS.length
 
   return (
@@ -77,4 +79,3 @@ export default function CelebrationScene() {
     </Canvas>
   )
 }
-

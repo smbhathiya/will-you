@@ -29,18 +29,26 @@ export function TimeSelectDropdown({
       <select
         value={selectedTime}
         onChange={(e) => onSelectTime(e.target.value)}
-        className="glass-soft flex h-13 w-full items-center justify-between rounded-2xl px-4 text-sm font-medium text-foreground outline-none transition-all hover:bg-white/10 focus-visible:border-[var(--pink-soft)] focus-visible:ring-2 focus-visible:ring-[var(--pink)]/30 cursor-pointer appearance-none pr-10"
+        className="flex h-13 w-full cursor-pointer appearance-none items-center justify-between rounded-2xl px-4 pr-10 text-sm font-medium text-foreground glass-soft transition-all outline-none hover:bg-white/10 focus-visible:border-[var(--pink-soft)] focus-visible:ring-2 focus-visible:ring-[var(--pink)]/30"
       >
-        <option value="" disabled className="bg-[var(--bg-mid)] text-muted-foreground">
+        <option
+          value=""
+          disabled
+          className="bg-[var(--bg-mid)] text-muted-foreground"
+        >
           Select Time
         </option>
         {TIME_SLOTS.map((slot) => (
-          <option key={slot.value} value={slot.value} className="bg-[var(--bg-mid)] py-2 text-foreground">
+          <option
+            key={slot.value}
+            value={slot.value}
+            className="bg-[var(--bg-mid)] py-2 text-foreground"
+          >
             {slot.label}
           </option>
         ))}
       </select>
-      <Clock className="absolute right-4 top-1/2 -translate-y-1/2 size-4 text-[var(--pink-soft)] pointer-events-none" />
+      <Clock className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-[var(--pink-soft)]" />
     </div>
   )
 }

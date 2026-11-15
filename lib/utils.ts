@@ -6,8 +6,13 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /** Reads a `#rrggbb` CSS custom property from :root as an RGB tuple (for canvas drawing). */
-export function readCssRGB(varName: string, fallback: [number, number, number]): [number, number, number] {
-  const hex = getComputedStyle(document.documentElement).getPropertyValue(varName).trim()
+export function readCssRGB(
+  varName: string,
+  fallback: [number, number, number]
+): [number, number, number] {
+  const hex = getComputedStyle(document.documentElement)
+    .getPropertyValue(varName)
+    .trim()
   const match = /^#?([0-9a-f]{6})$/i.exec(hex)
   if (!match) return fallback
   const n = parseInt(match[1], 16)

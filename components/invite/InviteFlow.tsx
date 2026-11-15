@@ -8,33 +8,34 @@ import { FindMeScreen } from "@/components/invite/FindMeScreen"
 import { AskScreen } from "@/components/invite/AskScreen"
 import { DetailsScreen } from "@/components/invite/DetailsScreen"
 import { CelebrateScreen } from "@/components/invite/CelebrateScreen"
+import { TemplateSelector } from "@/components/invite/TemplateSelector"
 import { RomanticBackground } from "@/components/RomanticBackground"
 import { submitResponse } from "@/app/actions"
 import { INVITE } from "@/lib/invite-config"
+import {
+  PROPOSAL_TEMPLATES,
+  type ProposalKind,
+  type ThemeStyle,
+} from "@/lib/templates"
 import type { ResponseData } from "@/lib/types"
 
 type Screen = "findme" | "ask" | "details" | "celebrate"
 
 export function InviteFlow() {
-  // Nothing is kept in the browser: every page load starts fresh with the intro.
-  // Answers are saved to the database only.
   const [response, setResponse] = useState<ResponseData | null>(null)
-
-  // Clear data left in localStorage by older versions, which used to make
-  // the page jump straight to the ticket and skip the intro.
-  useEffect(() => {
-    for (const key of ["invite-response-main", "invite-findme-seen-main"]) {
-      localStorage.removeItem(key)
-    }
-  }, [])
-
-  // The "Find Me" intro always plays on page load
   const [screen, setScreen] = useState<Screen>("findme")
+  const [currentProposal, setCurrentProposal] = useState<ProposalKind>("date")
+  const [currentTheme, setCurrentTheme] = useState<ThemeStyle>("midnight")
   const [dodgeCount, setDodgeCount] = useState(0)
   const [justSubmitted, setJustSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const screenRef = useRef<HTMLDivElement>(null)
+
+  // Sync active theme to html tag for seamless background & CSS variable updates
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", currentTheme)
+  }, [currentTheme])
 
   useEffect(() => {
     if (!screenRef.current) return
@@ -52,14 +53,22 @@ export function InviteFlow() {
   async function handleSubmit(data: ResponseData) {
     setSubmitting(true)
     setErrorMessage(null)
+    const enrichedData: ResponseData = {
+      ...data,
+      templateId: currentProposal,
+      themeId: currentTheme,
+      dodgeCount,
+    }
     try {
       await submitResponse({
-        date: data.date,
-        time: data.time,
-        foodChoice: data.foodChoice,
+        date: enrichedData.date,
+        time: enrichedData.time,
+        foodChoice: enrichedData.foodChoice,
         dodgeCount: String(dodgeCount),
+        templateId: currentProposal,
+        themeId: currentTheme,
       })
-      setResponse(data)
+      setResponse(enrichedData)
       setScreen("celebrate")
       setJustSubmitted(true)
     } catch {
@@ -75,11 +84,24 @@ export function InviteFlow() {
     return <FindMeScreen onContinue={handleFindMeContinue} />
   }
 
+  const activeTemplate = PROPOSAL_TEMPLATES[currentProposal]
+
   return (
-    <>
+    <div
+      data-theme={currentTheme}
+      className="flex min-h-svh w-full flex-col items-center justify-center"
+    >
       <RomanticBackground />
 
-      <main className="relative z-10 my-auto w-full max-w-md pt-8 pb-6">
+      <main className="relative z-10 my-auto w-full max-w-md pt-4 pb-6">
+        {/* Floating Template & Style Switcher */}
+        <TemplateSelector
+          currentProposal={currentProposal}
+          currentTheme={currentTheme}
+          onSelectProposal={setCurrentProposal}
+          onSelectTheme={setCurrentTheme}
+        />
+
         {/* Frosted glass card */}
         <div className="relative rounded-[36px] px-5 pt-12 pb-8 glass sm:px-8 sm:pb-10">
           {/* Glossy top-edge highlight */}
@@ -94,6 +116,7 @@ export function InviteFlow() {
             {screen === "ask" && (
               <AskScreen
                 recipientName={INVITE.recipientName}
+                template={activeTemplate}
                 onYes={(count) => {
                   setDodgeCount(count)
                   setScreen("details")
@@ -112,6 +135,7 @@ export function InviteFlow() {
                 response={response}
                 recipientName={INVITE.recipientName}
                 justSubmitted={justSubmitted}
+                template={activeTemplate}
               />
             )}
           </div>
@@ -123,6 +147,6 @@ export function InviteFlow() {
           just for you
         </p>
       </main>
-    </>
+    </div>
   )
 }

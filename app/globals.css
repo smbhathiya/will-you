@@ -48,7 +48,7 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Single theme: frosted-glass romance */
+/* Single theme default: frosted-glass romance */
 :root {
     --bg-deep: #14081a;
     --bg-mid: #2a1031;
@@ -80,6 +80,79 @@
     --input: rgba(255, 255, 255, 0.08);
     --ring: var(--pink-soft);
     --radius: 16px;
+}
+
+/* Theme presets */
+[data-theme="midnight"], :root {
+    --bg-deep: #14081a;
+    --bg-mid: #2a1031;
+    --bg-mid-2: #3f1646;
+    --pink: #ff4d8d;
+    --pink-soft: #ff9ec7;
+    --gold: #ffcba4;
+    --lilac: #c49bff;
+    --cream: #fff5f9;
+    --muted-text: #ecc9dc;
+}
+
+[data-theme="sunset"] {
+    --bg-deep: #1a0b0e;
+    --bg-mid: #331219;
+    --bg-mid-2: #4a1b24;
+    --pink: #ff5e62;
+    --pink-soft: #ff9966;
+    --gold: #ffd166;
+    --lilac: #f4a261;
+    --cream: #fff8f0;
+    --muted-text: #ffd0bc;
+    --popover: #331219;
+    --secondary: #4a1b24;
+    --muted: #331219;
+}
+
+[data-theme="lavender"] {
+    --bg-deep: #0e0d22;
+    --bg-mid: #1b193d;
+    --bg-mid-2: #2d2a5e;
+    --pink: #b388ff;
+    --pink-soft: #d1b3ff;
+    --gold: #80d8ff;
+    --lilac: #a78bfa;
+    --cream: #f5f3ff;
+    --muted-text: #c4b5fd;
+    --popover: #1b193d;
+    --secondary: #2d2a5e;
+    --muted: #1b193d;
+}
+
+[data-theme="rose"] {
+    --bg-deep: #19050d;
+    --bg-mid: #330b1b;
+    --bg-mid-2: #4d1029;
+    --pink: #e63946;
+    --pink-soft: #ff758f;
+    --gold: #f4e8c1;
+    --lilac: #d94e6b;
+    --cream: #fff0f3;
+    --muted-text: #fbc3bc;
+    --popover: #330b1b;
+    --secondary: #4d1029;
+    --muted: #330b1b;
+}
+
+[data-theme="neon"] {
+    --bg-deep: #090915;
+    --bg-mid: #171530;
+    --bg-mid-2: #271e4d;
+    --pink: #ff007f;
+    --pink-soft: #ff54b0;
+    --gold: #00f0ff;
+    --lilac: #b026ff;
+    --cream: #f8f9fa;
+    --muted-text: #d8b4fe;
+    --popover: #171530;
+    --secondary: #271e4d;
+    --muted: #171530;
 }
 
 @layer base {
