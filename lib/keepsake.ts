@@ -5,7 +5,7 @@ import { formatTime } from "@/lib/format"
 import { THEME_STYLES, type ThemeStyle } from "@/lib/templates"
 import type { ResponseData } from "@/lib/types"
 
-export const LOVE_QUOTES = [
+const LOVE_QUOTES = [
   "In a world full of maybes, you were my yes.",
   "Of all the places I could be, next to you is my favourite.",
   "Two souls, one universe, and finally, one date.",
@@ -293,7 +293,7 @@ function drawGrain(ctx: Ctx) {
 
 // ---------------------------------------------------------------- render
 
-export async function renderKeepsake(
+async function renderKeepsake(
   response: ResponseData,
   recipientName: string | null | undefined,
   quote: string,

@@ -3,7 +3,7 @@
 import { Clock } from "lucide-react"
 
 // Generate all half-hour time slots from 08:00 AM to 11:30 PM
-export const TIME_SLOTS: Array<{ value: string; label: string }> = (() => {
+const TIME_SLOTS: Array<{ value: string; label: string }> = (() => {
   const slots: Array<{ value: string; label: string }> = []
   for (let hour = 8; hour <= 23; hour++) {
     for (const minute of [0, 30]) {

@@ -1,12 +1,5 @@
 ﻿import { Coffee, Pizza, Wine, Sparkles, Gift, IceCream } from "lucide-react"
 
-export interface FoodOption {
-  value: string
-  label: string
-  icon: React.ComponentType<{ className?: string }>
-  description: string
-}
-
 export const FOOD_OPTIONS = [
   {
     value: "candlelight",
